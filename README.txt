@@ -28,3 +28,8 @@ python3 tools/build_search_all.py and python3 tools/build_mnemonics.py. Re-run b
 
 READ ALOUD VOICES
 The speaker button ranks the voices on the device and picks the most natural Indian English one (Edge: Neerja or Prabhat; iPhone and iPad: Rishi or Veena Enhanced; Android: Google English India). Change it in the panel. Tips are under 'More natural voices'.
+
+DAILY CURRENT AFFAIRS (Learn tab)
+- cadaily/<yyyy-mm>.json is built from a monthly magazine by tools/build_ca_daily.py <magazine.txt> <yyyy-mm> "<Month Year>"; add the month to cadaily/manifest.json (newest first) and cadaily.js + sw.js FILES.
+- Each day: core items (read in full) and rapid-fire items, picked by PYQ priority, newest month first. Tabs: Read, Cards (Leitner boxes 10 min/1/3/7/21 days), Quiz (magazine PYQs), Write (keyword recall), Plan. Progress is saved on the device (localStorage ca:v1).
+- Curated hooks/mnemonics live in tools/ca_curated_<yyyy-mm>.json.
