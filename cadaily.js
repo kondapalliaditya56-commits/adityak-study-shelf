@@ -160,6 +160,20 @@
     return h;
   }
   /* ---------- paint ---------- */
+  function dkey(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function paintProg() {
+    var el = document.getElementById('ca-prog'); if (!el) return;
+    var ids = Object.keys(D.items), tot = ids.length, rd = Object.keys(S.read).filter(function (i) { return D.items[i]; }).length;
+    var deck = Object.keys(S.box).length, mast = Object.keys(S.box).filter(function (k) { return S.box[k].b >= BOX.length; }).length, due = dueList().length;
+    var qa = 0, qo = 0; Object.keys(S.log).forEach(function (k) { qa += S.log[k].quiz || 0; qo += S.log[k].qok || 0; });
+    var days = [], mx = 1, d = new Date();
+    for (var k = 6; k >= 0; k--) { var dd = new Date(d.getTime() - k * DAY), key = dkey(dd), g = S.log[key] || {}, r = 0; Object.keys(S.read).forEach(function (i) { if (dkey(new Date(S.read[i])) === key) r++; }); var v = r + (g.cards || 0) + (g.quiz || 0); mx = Math.max(mx, v); days.push([['S', 'M', 'T', 'W', 'T', 'F', 'S'][dd.getDay()], v, k === 0]); }
+    var by = {}, bt = {}; ids.forEach(function (i) { var x = D.items[i]; bt[x.sub] = (bt[x.sub] || 0) + 1; if (S.read[i]) by[x.sub] = (by[x.sub] || 0) + 1; });
+    function st(n, l) { return '<div class="stat"><b>' + n + '</b><span>' + l + '</span></div>'; }
+    el.innerHTML = '<div class="stats" style="grid-template-columns:repeat(2,1fr)">' + st(rd + '/' + tot, 'items read') + st(due, 'cards due') + st(mast + '/' + deck, 'cards mastered') + st(qa ? Math.round(qo / qa * 100) + '%' : '–', 'quiz accuracy') + '</div>' +
+      '<div class="ca-bars" style="margin-top:10px">' + days.map(function (x) { return '<div class="ca-bar" style="grid-template-columns:24px 1fr 28px"><span>' + x[0] + (x[2] ? '•' : '') + '</span><div class="ca-prog"><i style="width:' + Math.round(x[1] / mx * 100) + '%"></i></div><span>' + x[1] + '</span></div>'; }).join('') + '</div><p class="ca-src">Last 7 days: items read + cards reviewed + quiz answers.</p>' +
+      '<div class="ca-h" style="margin-top:8px">Coverage by subject</div><div class="ca-bars">' + Object.keys(bt).sort().map(function (k) { var a = by[k] || 0; return '<div class="ca-bar"><span>' + esc(k) + '</span><div class="ca-prog"><i style="width:' + Math.round(a / bt[k] * 100) + '%"></i></div><span>' + a + '/' + bt[k] + '</span></div>'; }).join('') + '</div>';
+  }
   function paint() {
     var due = dueList().length, h = '<div class="ca-wrap"><div class="ca-top"><div class="sp"></div><select class="ca-sel" id="ca-mode" aria-label="Session length">' + [5, 15, 30].map(function (m) { return '<option value="' + m + '"' + (m === S.mode ? ' selected' : '') + '>' + MODES[m].nm + '</option>'; }).join('') + '</select></div>';
     h += '<div class="ca-tabs" role="tablist">' + [['read', 'Read'], ['cards', 'Cards'], ['quiz', 'Quiz'], ['write', 'Write'], ['plan', 'Plan']].map(function (t) { return '<button role="tab" class="' + (tab === t[0] ? 'on' : '') + '" data-ca="tab" data-ct="' + t[0] + '">' + t[1] + (t[0] === 'cards' && due ? '<i>' + due + '</i>' : '') + '</button>'; }).join('') + '</div><div id="ca-body">';
@@ -167,6 +181,7 @@
     root.innerHTML = h + '</div></div>';
     var ta = document.getElementById('ca-ta');
     if (ta) ta.oninput = function () { W.txt = ta.value; var x = D.items[W.id], kws = (x.kw && x.kw.length ? x.kw : (x.k || []).map(function (k) { return k.split(':')[0]; }).slice(0, 6)), t = W.txt.toLowerCase(); document.getElementById('ca-kws').innerHTML = kws.map(function (k) { var ok = k.toLowerCase().split(/[\s/]+/).filter(function (w) { return w.length > 3; }).some(function (w) { return t.indexOf(w) >= 0; }); return '<span class="' + (ok ? 'hit' : '') + '">' + (ok ? '✓ ' : '') + esc(k) + '</span>'; }).join(''); };
+    paintProg();
     try { window.dispatchEvent(new CustomEvent('ca:due', { detail: due })); } catch (e) {}
   }
   root.addEventListener('change', function (e) { if (e.target.id === 'ca-mode') { S.mode = +e.target.value; C.list = null; Z = null; save(); paint(); } });
