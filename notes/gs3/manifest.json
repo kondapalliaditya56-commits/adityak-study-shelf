@@ -3,6 +3,14 @@
  "title": "GS3 Agriculture, DM, Internal Security (flow layout)",
  "versions": [
   {
+   "v": 17,
+   "file": "v17.pdf",
+   "date": "2026-12-10",
+   "pages": 360,
+   "sha": "cb3b51ca4bdd9621",
+   "note": "v17: detailed page-numbered index for Agriculture (topics and slides) and Disaster Management"
+  },
+  {
    "v": 16,
    "file": "v16.pdf",
    "date": "2026-12-10",
