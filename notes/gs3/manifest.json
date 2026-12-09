@@ -1,7 +1,15 @@
 {
  "subject": "gs3",
- "title": "Agriculture, DM & Internal Security: handwritten notes",
+ "title": "GS3 Agriculture, DM, Internal Security (flow layout)",
  "versions": [
+  {
+   "v": 14,
+   "file": "v14.pdf",
+   "date": "2026-12-09",
+   "pages": 337,
+   "sha": "47ed2edaac4ac377",
+   "note": "v14: flow layout (justified, numbered lines, colour-coded labels, timelines, cover and recall boxes, revise tracker, brown explanations); short forms topic-aware"
+  },
   {
    "v": 13,
    "file": "v13.pdf",
