@@ -3,6 +3,14 @@
  "title": "GS3 Agriculture, DM, Internal Security (flow layout)",
  "versions": [
   {
+   "v": 15,
+   "file": "v15.pdf",
+   "date": "2026-12-09",
+   "pages": 332,
+   "sha": "63bc14db878b43a3",
+   "note": "v15: Agriculture slides grouped into 39 real topics with clear banners (no running serial numbers); sub-slides are labels inside each topic"
+  },
+  {
    "v": 14,
    "file": "v14.pdf",
    "date": "2026-12-09",
