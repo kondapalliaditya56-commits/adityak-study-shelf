@@ -408,6 +408,7 @@ details.hshelf summary{cursor:pointer;font:700 16px var(--sans);min-height:44px;
 <section class="dview" id="v-learn" aria-label="Learn">
 <div class="dstack">
 <div class="hcard wide" id="h-cac"><div class="hh"><div><small>Current affairs</small><h2>Today's current affairs</h2></div></div><div id="ca-daily"></div></div>
+<div class="hcard wide" id="h-sch"><div class="hh"><div><small>UPSC schemes</small><h2>Today's government schemes</h2></div></div><div id="sch-daily"></div></div>
 <div class="hcard wide" id="h-engc">
 <div class="hh"><div><small>English for answers</small><h2>Today's 8 words</h2></div></div>
 <p class="hmut hsum" id="h-engsum"></p>
@@ -424,6 +425,7 @@ details.hshelf summary{cursor:pointer;font:700 16px var(--sans);min-height:44px;
 <section class="dview" id="v-prog" aria-label="Progress">
 <div class="dstack">
 <div class="hcard wide" id="h-cap"><div class="hh"><div><small>Current affairs</small><h2>Daily current affairs progress</h2></div></div><div id="ca-prog"><p class="hmut">Open the Learn tab once to start.</p></div></div>
+<div class="hcard wide" id="h-scp"><div class="hh"><div><small>UPSC schemes</small><h2>Government schemes progress</h2></div></div><div id="sch-prog"><p class="hmut">Open the Learn tab once to start.</p></div></div>
 <div class="stats"><div class="stat"><b id="st-today">0</b><span>minutes today</span></div><div class="stat"><b id="st-streak">0</b><span>day streak</span></div><div class="stat"><b id="st-days">0</b><span>days studied</span></div></div>
 <div class="hcard wide" id="h-prog">
 <div class="hh"><div><small>Progress</small><h2>This week</h2></div></div>
@@ -1545,5 +1547,5 @@ function mnShow(){var b=$('d-mnbody');if(!MN||!MN.length){b.innerHTML='<p class=
 $('d-mnnext').onclick=function(){mi++;mnHide=false;mnShow()};
 fetch('mnemonics.json').then(function(r){return r.ok?r.json():null}).then(function(j){MN=j;var d=new Date(),k=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,9,1))/864e5);mi=k;mnShow()}).catch(function(){mnShow()});
 })();
-</script><script src="cadaily.js"></script>
+</script><script src="cadaily.js"></script><script src="schemes.js"></script>
 </body></html>

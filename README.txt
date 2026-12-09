@@ -33,3 +33,8 @@ DAILY CURRENT AFFAIRS (Learn tab)
 - cadaily/<yyyy-mm>.json is built from a monthly magazine by tools/build_ca_daily.py <magazine.txt> <yyyy-mm> "<Month Year>"; add the month to cadaily/manifest.json (newest first) and cadaily.js + sw.js FILES.
 - Each day: core items (read in full) and rapid-fire items, picked by PYQ priority, newest month first. Tabs: Read, Cards (Leitner boxes 10 min/1/3/7/21 days), Quiz (magazine PYQs), Write (keyword recall), Plan. Progress is saved on the device (localStorage ca:v1).
 - Curated hooks/mnemonics live in tools/ca_curated_<yyyy-mm>.json.
+
+GOVERNMENT SCHEMES (Learn tab)
+- schemes/schemes.json is built by tools/build_schemes.py from tools/schemes_src/b*.py (one dict per scheme: ministry, year, features, data, news matches from the magazines, memory hook, traps, mains angle, related schemes). Flashcards and MCQs are generated from those fields.
+- Tier A = high yield (Prelims and Mains), Tier B = lower. The daily queue is Tier A first, mixed across categories. Progress in localStorage 'sch:v1'.
+- To add schemes: append a dict to a new tools/schemes_src/bN.py, run the builder, bump the sw.js cache.
