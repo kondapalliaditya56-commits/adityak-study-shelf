@@ -3,6 +3,14 @@
  "title": "GS3 Agriculture, DM, Internal Security (flow layout)",
  "versions": [
   {
+   "v": 16,
+   "file": "v16.pdf",
+   "date": "2026-12-10",
+   "pages": 355,
+   "sha": "4501fbce4317f3c8",
+   "note": "v16: numbered points as separate numbered lines, no double bullet+number, side-by-side lists split into lists, lettered points, notes lists"
+  },
+  {
    "v": 15,
    "file": "v15.pdf",
    "date": "2026-12-09",
