@@ -31,3 +31,25 @@
   function pos() { var t = document.querySelector('.dtop'); nav.style.top = (t ? t.offsetHeight : 0) + 'px'; }
   window.addEventListener('resize', pos); pos(); paint();
 })();
+
+/* build stamp + safe refresh (keeps progress in localStorage) */
+(function(){
+  function go(){
+    var host=document.querySelector('#v-learn .dstack'); if(!host||document.getElementById('lbuild'))return;
+    var d=document.createElement('div'); d.id='lbuild';
+    d.style.cssText='margin:14px 0 24px;padding:10px 12px;border:1px dashed #999;border-radius:10px;font-size:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;opacity:.85';
+    d.innerHTML='<span id="lbtxt">Checking version…</span><button type="button" id="lbbtn" style="padding:6px 10px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit">Refresh app (keeps progress)</button>';
+    host.appendChild(d);
+    fetch('sw.js?'+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+      var m=t.match(/const V='studyshelf-(sr\d+)'/); document.getElementById('lbtxt').textContent='Server build: '+(m?m[1]:'?')+' · Learn sections: Current affairs, Schemes';
+    }).catch(function(){document.getElementById('lbtxt').textContent='Offline – showing cached build'});
+    document.getElementById('lbbtn').onclick=function(){
+      this.textContent='Refreshing…';
+      var p=[];
+      if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));
+      if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));
+      Promise.all(p).catch(function(){}).then(function(){location.reload()});
+    };
+  }
+  if(document.readyState!=='loading')setTimeout(go,300);else document.addEventListener('DOMContentLoaded',function(){setTimeout(go,300)});
+})();
