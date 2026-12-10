@@ -20,7 +20,7 @@
     '.ca-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}.ca-tabs button{border:0;background:none;font:700 13.5px var(--sans);color:var(--muted);padding:8px 11px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;min-height:40px}' +
     '.ca-tabs button.on{color:var(--acc);border-color:var(--acc)}.ca-tabs i{font-style:normal;font:700 10.5px var(--sans);background:var(--surface2);border-radius:99px;padding:1px 6px;margin-left:4px;color:var(--muted)}' +
     '.ca-sel{font:600 12.5px var(--sans);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 8px;min-height:36px}' +
-    '.ca-it{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px;display:grid;gap:8px}.ca-it.done{border-color:var(--good);background:var(--good-soft)}' +
+    '.ca-it{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px;display:grid;gap:8px}.ca-it.cdone{border-color:var(--good);background:var(--good-soft)}' +
     '.ca-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.ca-chip{font:700 10.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;border-radius:99px;padding:2px 8px;background:var(--surface2);color:var(--muted)}' +
     '.ca-chip.vh{background:var(--red-soft);color:var(--p-vh)}.ca-chip.h{background:#FDF0DC;color:var(--p-h)}.ca-chip.m{background:var(--good-soft);color:var(--p-m)}.ca-chip.l{background:var(--surface2);color:var(--p-l)}' +
     '.ca-it h3{margin:0;font:700 17px/1.3 var(--serif,Georgia,serif);color:var(--ink)}.ca-why{font:italic 400 12.5px/1.45 var(--sans);color:var(--muted);margin:0}.ca-news{font:500 14px/1.55 var(--sans);margin:0}' +
@@ -31,7 +31,7 @@
     '.ca-src{font:400 11.5px var(--sans);color:var(--muted)}.ca-links a{font:600 12.5px var(--sans);color:var(--acc);margin-right:10px}.ca-btn{font:700 13px var(--sans);border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#fff;padding:9px 14px;cursor:pointer;min-height:42px}' +
     '.ca-btn.ghost{background:var(--surface);color:var(--acc)}.ca-btn.bad{background:var(--surface);color:var(--red);border-color:var(--red)}.ca-btn.sm{padding:5px 10px;min-height:34px;font-size:12.5px}' +
     '.ca-quick{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0}.ca-quick>summary>span:nth-child(2){flex:1;min-width:0}.ca-quick>summary>.ca-chip{flex:none}.ca-quick>summary{list-style:none;cursor:pointer;padding:9px 11px;display:flex;gap:8px;align-items:center;font:600 13.5px/1.35 var(--sans)}.ca-quick>summary::-webkit-details-marker{display:none}.ca-quick>div{padding:0 11px 10px;display:grid;gap:6px}' +
-    '.ca-quick.done{background:var(--good-soft);border-color:var(--good)}.ca-quick .ca-ck{margin-left:auto;font:700 11px var(--sans);color:var(--good)}' +
+    '.ca-quick.cdone{background:var(--good-soft);border-color:var(--good)}.ca-quick .ca-ck{margin-left:auto;font:700 11px var(--sans);color:var(--good)}' +
     '.ca-card{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px;display:grid;gap:12px;min-height:200px;align-content:start}.ca-card .cq{font:700 18px/1.4 var(--serif,Georgia,serif);margin:0}.ca-card .cans{font:500 15px/1.55 var(--sans);margin:0;padding:10px;border-left:3px solid var(--acc);background:var(--surface2);border-radius:0 8px 8px 0}' +
     '.ca-blank{border-bottom:2px solid var(--acc);color:var(--acc);font-weight:800}.ca-prog{height:6px;border-radius:9px;background:var(--surface2);overflow:hidden}.ca-prog>i{display:block;height:100%;background:var(--acc)}' +
     '.ca-opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;font:500 14px/1.45 var(--sans);cursor:pointer;margin-top:6px}.ca-opt.ok{border-color:var(--good);background:var(--good-soft)}.ca-opt.no{border-color:var(--red);background:var(--red-soft)}' +
@@ -76,7 +76,7 @@
   /* ---------- views ---------- */
   function chip(p) { return '<span class="ca-chip ' + p.toLowerCase() + '">' + esc(PRI[p] || p) + ' priority</span>'; }
   function itemHTML(x, core) {
-    var d = S.read[x.i], h = '<article class="ca-it' + (d ? ' done' : '') + '" data-cid="' + esc(x.i) + '"><div class="ca-row">' + chip(x.p) + '<span class="ca-chip">' + esc(x.sub) + ' · ' + esc(x.gs) + '</span></div>' +
+    var d = S.read[x.i], h = '<article class="ca-it' + (d ? ' cdone' : '') + '" data-cid="' + esc(x.i) + '"><div class="ca-row">' + chip(x.p) + '<span class="ca-chip">' + esc(x.sub) + ' · ' + esc(x.gs) + '</span></div>' +
       '<h3>' + esc(x.t) + '</h3><p class="ca-news">' + esc(x.nw) + '</p><p class="ca-why">Why it matters: ' + esc(x.w) + '</p>';
     if (x.k && x.k.length) h += '<div class="ca-h">Know this</div><ul>' + x.k.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul>';
     if (x.mn) h += '<div class="ca-mn"><div class="ca-h" style="margin:0">Memory hook</div><div class="ca-tiles">' + x.mn.word.map(function (w) { return '<b>' + esc(w) + '</b>'; }).join('') + '</div><p>' + esc(x.mn.note) + '</p><ol>' + x.mn.parts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol></div>';
@@ -89,7 +89,7 @@
   }
   function quickHTML(x) {
     var d = S.read[x.i];
-    return '<details class="ca-quick' + (d ? ' done' : '') + '"><summary>' + '<span class="ca-chip ' + x.p.toLowerCase() + '">' + esc(x.p) + '</span><span>' + esc(x.t) + '</span>' + (d ? '<span class="ca-ck">✓</span>' : '') + '</summary><div><p class="ca-news">' + esc(x.nw) + '</p>' +
+    return '<details class="ca-quick' + (d ? ' cdone' : '') + '"><summary>' + '<span class="ca-chip ' + x.p.toLowerCase() + '">' + esc(x.p) + '</span><span>' + esc(x.t) + '</span>' + (d ? '<span class="ca-ck">✓</span>' : '') + '</summary><div><p class="ca-news">' + esc(x.nw) + '</p>' +
       (x.k && x.k.length ? '<ul>' + x.k.slice(0, 3).map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul>' : '') +
       (x.l && x.l.length ? '<div class="ca-links">' + x.l.map(function (l) { return '<a href="' + esc(l[1]) + '">Closest chapter: ' + esc(l[0]) + ' ↗</a>'; }).join('') + '</div>' : '') +
       '<div class="ca-row"><span class="ca-src">' + esc(x.src) + '</span><span style="flex:1"></span><button class="ca-btn ' + (d ? 'ghost ' : '') + 'sm" data-ca="read" data-cid="' + esc(x.i) + '">' + (d ? '✓ Got it · undo' : 'Got it') + '</button></div></div></details>';
@@ -99,7 +99,7 @@
     if (!n) return '<p class="ca-empty">Every item in the loaded magazines is marked read. Add the next month\'s magazine to refill the queue.</p>';
     var t = D.terms.length ? D.terms[(Object.keys(S.read).length) % D.terms.length] : null;
     if (t) h += '<div class="ca-term"><div class="ca-h">Term of the day</div><h4>' + esc(t.t) + '</h4><p>' + esc(t.d) + '</p><span class="ca-src">' + esc(t.s) + '</span></div>';
-    h += '<div class="ca-row"><b style="font:700 14px var(--sans)">Core ' + s.core.length + '</b><span class="ca-src">read in full, with the hook</span></div>' + s.core.map(function (id) { return itemHTML(D.items[id], 1); }).join('');
+    h += '<div class="ca-row"><b style="font:700 14px var(--sans)">Core ' + s.core.length + '</b><span class="ca-src">read in full, with the hook</span></div>' + s.core.map(function (id, k) { var x = D.items[id]; return '<details class="sc-det"' + (k === 0 ? ' open' : '') + '><summary><span class="ca-chip ' + x.p.toLowerCase() + '">' + x.p + '</span><span>' + esc(x.t) + '</span>' + (S.read[id] ? '<span class="ca-chip m">✓</span>' : '') + '</summary><div>' + itemHTML(x, 1) + '</div></details>'; }).join('');
     if (s.rapid.length) h += '<div class="ca-row" style="margin-top:6px"><b style="font:700 14px var(--sans)">Rapid fire ' + s.rapid.length + '</b><span class="ca-src">tap to open, then “Got it”</span></div>' + s.rapid.map(function (id) { return quickHTML(D.items[id]); }).join('');
     h += '<p class="ca-src">' + r + ' of ' + n + ' read today. Items you mark read go into your flashcards and come back at 10 minutes, 1, 3, 7 and 21 days.</p>';
     return h;

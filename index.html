@@ -1547,5 +1547,5 @@ function mnShow(){var b=$('d-mnbody');if(!MN||!MN.length){b.innerHTML='<p class=
 $('d-mnnext').onclick=function(){mi++;mnHide=false;mnShow()};
 fetch('mnemonics.json').then(function(r){return r.ok?r.json():null}).then(function(j){MN=j;var d=new Date(),k=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,9,1))/864e5);mi=k;mnShow()}).catch(function(){mnShow()});
 })();
-</script><script src="cadaily.js"></script><script src="schemes.js"></script>
+</script><script src="cadaily.js"></script><script src="schemes.js"></script><script src="learnnav.js"></script>
 </body></html>

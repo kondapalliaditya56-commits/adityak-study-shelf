@@ -95,7 +95,7 @@
   function paint() {
     var due = dueList().length, h = '<div class="ca-wrap"><div class="ca-tabs" role="tablist">' + [['learn', 'Learn'], ['cards', 'Cards'], ['quiz', 'Quiz'], ['browse', 'Browse'], ['plan', 'Plan']].map(function (t) { return '<button role="tab" class="' + (tab === t[0] ? 'on' : '') + '" data-sc="tab" data-sct="' + t[0] + '">' + t[1] + (t[0] === 'cards' && due ? '<i>' + due + '</i>' : '') + '</button>'; }).join('') + '</div><div>';
     h += tab === 'learn' ? vLearn() : tab === 'cards' ? vCards() : tab === 'quiz' ? vQuiz() : tab === 'browse' ? vBrowse() : vPlan();
-    root.innerHTML = h + '</div></div>'; prog();
+    root.innerHTML = h + '</div></div>'; prog(); try { window.dispatchEvent(new CustomEvent('sch:due', { detail: due })); } catch (e) {}
   }
   function keep(fn) { var op = []; root.querySelectorAll('details[open]').forEach(function (d) { var s = d.querySelector('summary span:nth-child(2)'); if (s) op.push(s.textContent); }); var y = window.scrollY; fn(); root.querySelectorAll('details').forEach(function (d) { var s = d.querySelector('summary span:nth-child(2)'); if (s && op.indexOf(s.textContent) >= 0) d.open = true; }); window.scrollTo(0, y); }
   root.addEventListener('change', function (e) {
