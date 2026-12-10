@@ -1,0 +1,4 @@
+{
+ "_how_to_use": "Add class notes here. One entry per note: {chapter: 7, after: 'text inside the topic heading it belongs to', tag: 'Teacher stressed', kind: 'teacher' or 'note' or 'alert', body: ['line 1', 'line 2'], src: 'Class of 12 Dec, slide/notebook page'}. Then run rebuild_all.sh: the same note lands in the Study Shelf, the flow-style PDF and the textbook PDF.",
+ "notes": []
+}
