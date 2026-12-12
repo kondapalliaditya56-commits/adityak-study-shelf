@@ -1,7 +1,7 @@
 name: Sync Google Calendar
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '7 */6 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,8 +12,8 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: pip install icalendar recurring-ical-events
@@ -21,7 +21,7 @@ jobs:
         env:
           CAL_ICS_URL: ${{ secrets.CAL_ICS_URL }}
         run: |
-          if [ -z "$CAL_ICS_URL" ]; then echo "Add the CAL_ICS_URL secret (see README)"; exit 1; fi
+          if [ -z "$CAL_ICS_URL" ]; then echo "::notice::CAL_ICS_URL secret not set; skipping calendar sync"; exit 0; fi
           python3 tools/cal_sync.py
       - name: Publish if changed
         run: |
