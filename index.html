@@ -13,7 +13,17 @@
 .mnb{border:1.5px dashed var(--saf);background:var(--saf-soft);border-radius:10px;padding:7px 10px;display:grid;gap:5px}.mnb .mw{font:800 15px/1.35 var(--serif,Georgia,serif);color:var(--saf)}.mnb .mx{font:400 13px/1.5 var(--sans);color:var(--ink)}
 .mnb .ms{font:700 10.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;border-radius:99px;padding:1px 7px;display:inline-block;margin-left:4px;vertical-align:2px}.ms.new{background:var(--blue-soft);color:var(--blue)}.ms.old{background:var(--good-soft);color:var(--good)}
 .mnb .mi+.mi{border-top:1px dotted var(--saf);padding-top:5px}#h-art.hwg{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
-@media (max-width:520px){.kr{grid-template-columns:1fr;gap:0}}/*/artx-css*/</style><title>Study Shelf</title></head><body><style>:root{--bg:#FBFAF6;--surface:#fff;--surface2:#F3F1EA;--ink:#1F2A2A;--muted:#5D6A68;--line:#DAD6C8;--acc:#0E6B5C;--acc-ink:#fff;--acc-soft:#DDF0EA;--saf:#B85C00;--saf-soft:#FFF0DB;--red:#B3261E;--red-soft:#FDE7E4;--blue:#1F5FA8;--blue-soft:#E3EEFA;--good:#2E7D32;--good-soft:#E3F3E4;--hl:#FFE9A6;
+@media (max-width:520px){.kr{grid-template-columns:1fr;gap:0}}/*/artx-css*/</style><title>Study Shelf</title><style>
+.pp-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pp-list label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;cursor:pointer;line-height:1.35}
+.pp-list input{width:20px;height:20px;margin:1px 0 0}
+.pp-list small{display:block;opacity:.75}
+.pp-list li.done span{text-decoration:line-through;opacity:.7}
+.pp-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.pp-bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.pp-bar i{display:block;height:100%;width:0;background:#0d7680}
+</style>
+</head><body><style>:root{--bg:#FBFAF6;--surface:#fff;--surface2:#F3F1EA;--ink:#1F2A2A;--muted:#5D6A68;--line:#DAD6C8;--acc:#0E6B5C;--acc-ink:#fff;--acc-soft:#DDF0EA;--saf:#B85C00;--saf-soft:#FFF0DB;--red:#B3261E;--red-soft:#FDE7E4;--blue:#1F5FA8;--blue-soft:#E3EEFA;--good:#2E7D32;--good-soft:#E3F3E4;--hl:#FFE9A6;
 --c0:#0E6B5C;--c1:#B85C00;--c2:#1F5FA8;--c3:#8E3B8E;--c4:#B3261E;--c5:#5C7A1F;--c6:#8A6D00;--c7:#37607A;
 --serif:Literata,Spectral,Georgia,'Times New Roman',serif;--sans:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121816;--surface:#1A2320;--surface2:#212C29;--ink:#E6ECEA;--muted:#9CAAA6;--line:#34423E;--acc:#4FC3AE;--acc-ink:#0B1F1B;--acc-soft:#173A33;--saf:#F2A54E;--saf-soft:#3A2B14;--red:#F28B82;--red-soft:#3D1F1D;--blue:#7DB3F0;--blue-soft:#182B42;--good:#7FD08A;--good-soft:#1B3320;--hl:#5B4B12;--c0:#4FC3AE;--c1:#F2A54E;--c2:#7DB3F0;--c3:#D79AD7;--c4:#F28B82;--c5:#A9CF62;--c6:#E0C24D;--c7:#8DB8D4;color-scheme:dark}}
@@ -364,6 +374,15 @@ details.hshelf summary{cursor:pointer;font:700 16px var(--sans);min-height:44px;
 <div class="hnudge" id="h-nudge" hidden></div>
 <article class="dnow full" id="d-now" aria-live="polite"></article>
 <div class="dtiles full" id="d-tiles"></div>
+<div class="hcard wide" id="pp-card" aria-live="polite">
+<div class="hh"><div><small>Prelims 2027 plan</small><h2 id="pp-h">Today's topics</h2></div>
+<div class="hrow"><button class="hb sm" type="button" data-pp="-1" aria-label="Previous day">&lsaquo; Prev</button><button class="hb sm" type="button" data-pp="0">Today</button><button class="hb sm" type="button" data-pp="1" aria-label="Next day">Next &rsaquo;</button></div></div>
+<p class="hmut" id="pp-sub">Loading the plan…</p>
+<ul class="pp-list" id="pp-list"></ul>
+<div class="pp-bar"><i id="pp-bar"></i></div>
+<p class="hmut" id="pp-prog"></p>
+<div class="hrow"><a class="hb sm" id="pp-dash" href="#" target="_blank" rel="noopener">Open the full dashboard</a></div>
+</div>
 <div class="hcard wide" id="h-today">
 <div class="hh"><div><small>Your calendar</small><h2 id="h-date">Today</h2></div>
 <div class="hrow"><button class="hb sm" type="button" data-act="nav" data-d="-1" aria-label="Previous">&lsaquo; Prev</button><button class="hb sm" type="button" data-act="tod">Today</button><button class="hb sm" type="button" data-act="nav" data-d="1" aria-label="Next">Next &rsaquo;</button></div></div>
@@ -1548,4 +1567,31 @@ $('d-mnnext').onclick=function(){mi++;mnHide=false;mnShow()};
 fetch('mnemonics.json').then(function(r){return r.ok?r.json():null}).then(function(j){MN=j;var d=new Date(),k=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,9,1))/864e5);mi=k;mnShow()}).catch(function(){mnShow()});
 })();
 </script><script src="cadaily.js"></script><script src="schemes.js"></script><script src="learnnav.js"></script>
+<script>
+(function(){
+var el=function(id){return document.getElementById(id)};if(!el('pp-card'))return;
+var mem={};function g(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}}function s(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}
+function esc(v){return String(v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function DU(x){return Date.parse(x+'T00:00:00Z')}
+var n=new Date(),T=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()),P=null,cur=0,ti=0;
+function key(d,i){return 'pq27:'+d.date+':t'+i}
+function tc(t){return t==='Must do'?'#990f3d':t==='Do smart'?'#c98a12':'#8a7f7a'}
+function draw(){
+ var d=P.days[cur],dt=new Date(DU(d.date)),left=Math.round((DU(P.exam)-DU(d.date))/864e5);
+ el('pp-h').textContent=(cur===ti&&DU(d.date)===T?'Today · ':'')+d.dow+' '+dt.getUTCDate()+' '+MON[dt.getUTCMonth()];
+ el('pp-sub').textContent=(d.block||'Revision + mock')+(d.note?' · '+d.note:'')+' · '+(left>0?left+' days to Prelims':left===0?'Exam day':'Done');
+ var h=(d.topics||[]).map(function(x,i){var on=g(key(d,i))==='1';var ex=d.kind==='revision'?x.q+' Qs a year':x.s+' · '+x.h+' h · '+x.q+' Qs a year · '+x.pyq+' PYQs';
+  return '<li class="'+(on?'done':'')+'"><label><input type="checkbox" data-ppi="'+i+'" '+(on?'checked':'')+'><span><i class="pp-dot" style="background:'+tc(x.tier)+'"></i>'+esc(x.t)+'<small>'+esc(ex)+'</small></span></label></li>'}).join('');
+ el('pp-list').innerHTML=h||'<li class="hmut">No new topic: revision, mock and catch-up day.</li>';
+ var a=0,b=0;P.days.forEach(function(x){if(x.kind==='revision')return;(x.topics||[]).forEach(function(t,i){b++;if(g(key(x,i))==='1')a++})});
+ el('pp-bar').style.width=(b?100*a/b:0).toFixed(1)+'%';el('pp-prog').textContent=a+' of '+b+' planned topic sessions ticked (saved on this device)';
+}
+el('pp-card').addEventListener('change',function(e){var t=e.target;if(!t.dataset||t.dataset.ppi==null)return;s(key(P.days[cur],+t.dataset.ppi),t.checked?'1':'0');draw()});
+el('pp-card').addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pp]');if(!b||!P)return;var k=+b.dataset.pp;cur=k===0?ti:Math.min(P.days.length-1,Math.max(0,cur+k));draw()});
+fetch('prelims-plan.json').then(function(r){return r.json()}).then(function(p){P=p;
+ var i=p.days.findIndex(function(d){return DU(d.date)===T});if(i<0)i=T<DU(p.days[0].date)?0:p.days.length-1;cur=ti=i;
+ if(p.dashboard)el('pp-dash').href=p.dashboard;draw()}).catch(function(){el('pp-sub').textContent='Could not load the plan. Check your connection.'});
+})();
+</script>
 </body></html>
