@@ -122,6 +122,7 @@
   fetch('schemes/schemes.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     D = d; D.map = {}; d.schemes.forEach(function (s) { D.map[s.id] = s; });
     D.cards.forEach(function (c, k) { c.k = 'c' + c.i + '-' + k; }); D.qs.forEach(function (q, k) { q.k = 'q' + q.i + '-' + k; });
+    Object.keys(S.done).forEach(schedule); save();
     paint();
   }).catch(function () { root.innerHTML = '<p class="ca-empty">Schemes could not load. Open the app once with internet, then it works offline.</p>'; });
 })();

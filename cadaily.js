@@ -203,6 +203,6 @@
   root.innerHTML = '<p class="ca-empty">Loading today\'s current affairs…</p>';
   fetchJ('cadaily/manifest.json').then(function (mf) {
     return Promise.all(mf.months.map(function (m) { return fetchJ('cadaily/' + m + '.json'); }));
-  }).then(function (ms) { ms.forEach(mergeMonth); paint(); window.CADAILY = { due: function () { return dueList().length; } }; })
+  }).then(function (ms) { ms.forEach(mergeMonth); Object.keys(S.read).forEach(schedule); save(); paint(); window.CADAILY = { due: function () { return dueList().length; } }; })
     .catch(function () { root.innerHTML = '<p class="ca-empty">Current affairs could not load. Open the app once with internet, then it works offline.</p>'; });
 })();
