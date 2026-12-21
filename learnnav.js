@@ -41,7 +41,7 @@
     d.innerHTML='<span id="lbtxt">Checking version…</span><button type="button" id="lbbtn" style="padding:6px 10px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit">Refresh app (keeps progress)</button>';
     host.appendChild(d);
     fetch('sw.js?'+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
-      var m=t.match(/const V='studyshelf-(sr\d+)'/); document.getElementById('lbtxt').textContent='Server build: '+(m?m[1]:'?')+' · Learn sections: Current affairs, Schemes';
+      var m=t.match(/const V='studyshelf-(sr\d+)'/); document.getElementById('lbtxt').textContent='Latest app version online: '+(m?m[1]:'?');
     }).catch(function(){document.getElementById('lbtxt').textContent='Offline – showing cached build'});
     document.getElementById('lbbtn').onclick=function(){
       this.textContent='Refreshing…';
