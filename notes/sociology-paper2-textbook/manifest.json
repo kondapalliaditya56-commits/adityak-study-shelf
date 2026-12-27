@@ -9,6 +9,14 @@
    "pages": 334,
    "sha": "49ea6ddb342da229",
    "note": "Textbook with detailed index"
+  },
+  {
+   "v": 2,
+   "file": "v2.pdf",
+   "date": "2026-12-27",
+   "pages": 344,
+   "sha": "c23ff7a04422662c",
+   "note": "Merged-notes additions placed after Ch 17 and 19 (pages numbered 17a, 19a)"
   }
  ]
 }
