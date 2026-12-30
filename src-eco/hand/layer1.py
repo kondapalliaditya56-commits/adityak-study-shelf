@@ -24,7 +24,7 @@ SEC = {
    hook='Poverty = inadequacy of well-being. Many dimensions, not just income.',
    mn=[dict(kind='sentence', title='Seven dimensions of well-being (order as in the handout)', sentence='People Expect Safety, Food, Income, Schooling, Environment',
             letters=[('P', 'Physical'), ('E', 'Emotional'), ('S', 'Social'), ('F', 'Financial'), ('I', 'Intellectual'), ('S', 'Spiritual'), ('E', 'Environmental')],
-            note='Own memory aid (not from the handout): the sentence initials follow the handout’s table order.')]),
+            note='Earlier memory aid (not from the handout): the sentence initials follow the handout’s table order.')]),
  '2': dict(
    plain='Two ways to call someone poor. Absolute: experts draw a fixed finish line and anyone short of it is poor, like a height bar at a fairground. Relative: you compare people with each other, so someone is poor if they fall below the average. A person can pass the fixed bar and still be poor next to their neighbours, which is why relative poverty is a reflection of inequality.',
    eg='The handout’s examples: absolute poverty means you cannot afford the expert’s basket of goods; relative poverty means your income is below the population average.',

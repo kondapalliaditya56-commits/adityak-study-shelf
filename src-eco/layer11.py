@@ -44,7 +44,7 @@ SEC = {
    hook='Outside: alcohol, five petroleum products, local entertainment tax. Tobacco is inside.',
    mn=[{'kind': 'word', 'title': 'What stays outside GST (order is free)', 'word': 'APE',
         'letters': [('A', 'Alcohol for human consumption'), ('P', 'Petroleum (five products)'), ('E', 'Entertainment tax of local bodies')],
-        'note': 'Own memory aid (not from the handout): the APE stays outside the GST fence. Tobacco is inside.'}]),
+        'note': 'Earlier memory aid (not from the handout): the APE stays outside the GST fence. Tobacco is inside.'}]),
  '7': dict(
    plain='Benefits: fewer layers, one market, credit across Centre and State taxes (the biggest reform), and a system that catches the evader instead of a tax officer who may be bribed. Problems: many slabs, lobbying to get rates cut, politics in the Council. A single flat rate would be regressive, so slabs add a progressive touch. States were promised compensation for five years. RNR is the break-even rate: widen the base and a lower rate collects the same money. Anti-profiteering makes sure the cut reaches the buyer.',
    eg='The handout’s RNR: at 30% effective rate, ₹10 of tax means only ₹33 of the ₹100 of output was taxed (one-third of GDP). If GST taxes double the value (two-thirds of GDP), a 15% rate still gives ₹10. Compensation: pre-2017 revenue grown at 14% a year for five years (till 2022).',
@@ -55,7 +55,7 @@ SEC = {
    hook='Register above ₹20 lakh. GSTN 2013, e-way bill 01.04.2018, GST 01.07.2017.',
    mn=[{'kind': 'sentence', 'title': 'The road to GST, in order (VAT, GSTN, Amendment, GST)', 'sentence': 'Value Gets Added Gradually',
         'letters': [('V', 'VAT 2005'), ('G', 'GSTN 2013'), ('A', 'Amendment 08.09.2016'), ('G', 'GST 01.07.2017')],
-        'note': 'Own memory aid (not from the handout): keep the order.'}]),
+        'note': 'Earlier memory aid (not from the handout): keep the order.'}]),
 }
 FM = {
  '3': [('Tax payable after ITC', 'output tax − ITC (tax already paid on inputs)', 'old VAT example: 29.8 − 22 = 7.8'),

@@ -53,7 +53,7 @@ def hook(S): return '<div class="xb xh"><span class="xt">⭐ Remember</span>%s</
 def mnemonic(v):
     L = v['letters']; word = v.get('word') or v.get('sentence')
     big = word
-    return '<div class="xb xm"><span class="xt">🧠 Memory aid · %s</span><div class="xmw">%s</div><div class="xtiles">%s</div>%s</div>' % (
+    return '<div class="xb xm"><span class="xt">🧠 Earlier memory aid · %s</span><div class="xmw">%s</div><div class="xtiles">%s</div>%s</div>' % (
         e(v.get('title', '')), e(big), ''.join('<span class="xtile"><b>%s</b>%s</span>' % (e(a), e(b)) for a, b in L), ('<div class="xnote">%s</div>' % e(v['note'])) if v.get('note') else '')
 def nc_box(src, b):
     h = '<div class="xb xn"><span class="xt">📘 From %s · %s</span>' % (e(src if src.startswith('NCERT') else 'NCERT · ' + src), e(b['ref']))

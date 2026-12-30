@@ -37,7 +37,7 @@ SEC = {
    mn=[dict(kind='sentence', title='The ladder of bad loans, mildest to worst (an order)', sentence='Some Slip, Some Sink, Debts Linger',
             letters=[('S', 'SMA-0: 1 to 30 days, a red flag'), ('S', 'SMA-1: more than 30 up to 60 days'), ('S', 'SMA-2: more than 60 up to 90 days'),
                      ('S', 'Sub-standard NPA: up to 12 months, provision ~15%'), ('D', 'Doubtful NPA: more than 12 months, 25% to 100%'), ('L', 'Loss asset: 100% provision')],
-            note='Own memory aid (not from the handout): the sentence is about slips that sink into debts, which is the whole ladder.')]),
+            note='Earlier memory aid (not from the handout): the sentence is about slips that sink into debts, which is the whole ladder.')]),
  '5': dict(
    plain='Loans go bad for three kinds of reasons. Some borrowers can pay but do not (wilful default). Some are hit by things nobody controls (slowdown, war, floods, policy change). And some are simply badly judged by the bank. Economic reasons hit every bank alike, so a bank with far more bad loans than others has a risk-assessment problem. Bad loans then double-hurt the bank: assets earn nothing while deposits must still be paid.',
    eg='The handout’s test: economic reasons hit all banks equally, so similar NPAs are expected. If PSBs (historically) show much higher NPAs than private banks, the reason is poor risk assessment. Twin Balance Sheet Problem: the borrower’s stress hurts the bank, and the bank’s stress then hurts the borrower.',
@@ -53,7 +53,7 @@ SEC = {
    mn=[dict(kind='sentence', title='The five phases, in order', sentence='Seeds Sprout, Liberalisation Spreads, People',
             letters=[('S', 'State intervention: 1955, 1969, 1980'), ('S', 'Specialised architecture: co-operatives, RRBs, DFIs'), ('L', 'Liberalisation of the 1990s: private banks, BC model'),
                      ('S', 'Structural innovation 2013-14: SFBs, payments banks'), ('P', 'PM Jan Dhan Yojana, Aug 2014: person-focused')],
-            note='Own memory aid (not from the handout): seeds are planted by the state and spread by liberalisation until people are reached. Order matters.')]),
+            note='Earlier memory aid (not from the handout): seeds are planted by the state and spread by liberalisation until people are reached. Order matters.')]),
  '8': dict(
    plain='RBI says: out of every rupee of bank credit, a fixed share must go to sectors the nation treats as priority, like farming, small business, education, housing, renewable energy and start-ups. Bigger commercial banks owe 40%; smaller, local-type banks owe 75%. Only the quantity is fixed, not the price; loans still cost market rates, and cheaper farm loans come through a separate interest subsidy. A bank that falls short can park the gap in a rural infrastructure fund or buy certificates from a bank that overshoots.',
    eg='The handout’s targets: 40% of ANBC for scheduled commercial banks and sizeable foreign private banks; 75% of ANBC for RRBs, co-operative banks and Small Finance Banks. Start-ups got PSL status in 2020. Shortfall: invest in RIDF at a low return or buy PSLCs.',
@@ -64,7 +64,7 @@ SEC = {
    hook='Trap: ₹100 Cr is the SARFAESI NBFC threshold; ₹1,000 Cr is the SBR base-layer limit. Payments bank: no loans.',
    mn=[dict(kind='sentence', title='NBFC scale-based layers, lightest to heaviest (an order)', sentence='Bigger Means Upper Tier',
             letters=[('B', 'Base layer: non-deposit-taking, below ₹1,000 Crore'), ('M', 'Middle layer: all deposit-taking NBFCs and larger non-deposit-taking'), ('U', 'Upper layer: systemically critical, bank-like scrutiny'), ('T', 'Top layer: ideally empty')],
-            note='Own memory aid (not from the handout): a bigger NBFC moves to a higher layer and a tighter watch.')]),
+            note='Earlier memory aid (not from the handout): a bigger NBFC moves to a higher layer and a tighter watch.')]),
 }
 FM = {
  '1': [('Debt', 'money given is repaid, generally with interest, in a promised period', 'bank loans, bonds'),

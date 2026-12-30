@@ -37,7 +37,7 @@ SEC = {
             letters=[('D', 'Decide amount and manner with advisors (lead manager, underwriter)'), ('S', 'SEBI application: DRHP becomes RHP'),
                      ('R', 'Reveal to the public by advertisement'), ('A', 'Apply through ASBA (money blocked, not debited)'),
                      ('C', 'Cut-off price; over- or under-subscription; green shoe'), ('D', 'Demat credit to successful applicants, funds unblocked for others')],
-            note='Own memory aid (not from the handout): the six steps are the handout’s own list, in its order.')]),
+            note='Earlier memory aid (not from the handout): the six steps are the handout’s own list, in its order.')]),
  '5': dict(
    plain='Strangers will not hand money to strangers unless someone guarantees the deal. The exchange is the marketplace and price-finder. The clearing house checks that money and shares are locked before the order and then stands in the middle of every trade, so if one side fails the other is still safe. Depositories keep your shares safely in digital form. A broker is your gateway, and banks supply the money. Settlement, the time from trade to delivery, has shrunk from 14 days to T+1.',
    eg='The handout: before the Depositories Act, 1996 shares were paper, settlement took 14 days and brokers misused client assets, ending in the 1992 stock market scam. Brokers first met under a Banyan tree in Mumbai in 1875.',

@@ -41,7 +41,7 @@ SEC = {
    hook='FD = borrowing. PD takes out interest. RD = borrowing to run. ERD takes out asset grants.',
    mn=[{'kind': 'word', 'title': 'N.K. Singh’s escape clauses (order is free)', 'word': 'SCARS',
         'letters': [('S', 'Security or war (national)'), ('C', 'Calamity (national)'), ('A', 'Agriculture collapse'), ('R', 'Reforms with unforeseen fiscal cost'), ('S', 'Slowdown: quarterly real growth fall of 3 points')],
-        'note': 'Own memory aid (not from the handout): the rule is relaxed only when the economy carries real SCARS.'}]),
+        'note': 'Earlier memory aid (not from the handout): the rule is relaxed only when the economy carries real SCARS.'}]),
  '6': dict(
    plain='Total liabilities have two parts: borrowing that sits in the Consolidated Fund (public debt) and money held in trust in the Public Account (provident funds and the like). Public debt can be internal (owed at home) or external (owed to foreigners). The nation’s external debt is bigger because it adds private borrowing abroad. Good debt management: cheap, long, rupee-based, home-sourced, and with the interest rate below the growth rate. If interest runs above growth, the debt ratio snowballs even with no new deficit.',
    eg='The handout’s two scenarios: i = 6%, g = 10%, so (i − g) = −4%: the snowball melts the debt ratio. g = 4%, i = 7%, so +3%: even a zero primary deficit lets the ratio rise.',
@@ -52,7 +52,7 @@ SEC = {
    hook='Rule-based money (Art. 280, 275) versus discretionary schemes (Art. 282).',
    mn=[{'kind': 'sentence', 'title': 'Three Articles in the order of the handout (280, 275, 282)', 'sentence': 'Does Government Decide',
         'letters': [('D', 'Devolution (Art. 280)'), ('G', 'Grants-in-aid (Art. 275)'), ('D', 'Discretionary grants (Art. 282)')],
-        'note': 'Own memory aid (not from the handout): keep the order. The first two are rights; the third is the Centre’s choice.'}]),
+        'note': 'Earlier memory aid (not from the handout): keep the order. The first two are rights; the third is the Centre’s choice.'}]),
  '8': dict(
    plain='The “Budget at a Glance” is the whole chapter in one table: receipts on one side, spending on the other, and the four deficits at the bottom, each worked out from the lines above. Total receipts equal total expenditure, because the borrowing is counted as a receipt. Tax to GDP has barely moved, but the mix has: direct taxes are rising and indirect are falling.',
    eg='The handout’s 2026-27 BE (₹ crore): revenue receipts 35,33,150, capital receipts 18,14,165 (borrowings 16,95,768), total expenditure 53,47,315. Tax to GDP is 11.2%; direct tax 6.9% against 5.9% in 2017-18, indirect 4.3% against 5.4%.',

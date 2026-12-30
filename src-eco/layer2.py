@@ -52,7 +52,7 @@ SEC = {
    hook='Inclusive = capability + opportunity; poor become active contributors with a rightful claim. Same family as trickle-down, different emphasis.',
    mn=[dict(kind='sentence', title='Pillar 1 · Capability, in order', sentence='Identify Individuals, Find Fixes, Skill-up',
             letters=[('I', 'Identify the poor and vulnerable'), ('I', 'Identify backward regions'), ('F', 'Find key reasons for backwardness'), ('F', 'Focused interventions based on those reasons'), ('S', 'Skills, basic healthcare, quality education')],
-            note='Own memory aid (not from the handout): the sentence initials follow the five capability steps in the handout’s order.')]),
+            note='Earlier memory aid (not from the handout): the sentence initials follow the five capability steps in the handout’s order.')]),
 }
 NUMBERS = [('0 to 1', 'Gini range: 0 perfect equality, 1 perfect inequality'), ('A ÷ (A + B)', 'Gini formula'),
            ('4', 'shortcomings of the Gini; four conditions of trickle-down'), ('0.3 and 0.4', 'two States’ Ginis, not combinable to 0.35'),

@@ -49,7 +49,7 @@ SEC = {
    hook='CAD = VI − VE. Four reasons, four cures, four trade-offs. FDI-financed CAD is sustainable. Reserves: 6 to 8 months of imports.',
    mn=[dict(kind='sentence', title='Four groups of CAD reasons, in the handout’s order', sentence='Deficits Prompt Strong Exports',
             letters=[('D', 'Demand side (incomes, crude, gold)'), ('P', 'Policy side (tariffs, IDS)'), ('S', 'Supply side (infrastructure, EODB)'), ('E', 'Exchange rate too strong')],
-            note='Own memory aid (not from the handout): the four groups are the handout’s own table, in its order.')]),
+            note='Earlier memory aid (not from the handout): the four groups are the handout’s own table, in its order.')]),
  '8': dict(
    plain='Devaluation is meant to fix the deficit by making imports dear and exports cheap. But if people cannot cut imports quickly (crude, pulses) and foreign buyers do not rush to buy more, the import bill actually grows while export revenue shrinks. So the deficit first gets worse and only later, hopefully, improves: the J. Meanwhile rivals may devalue too, and everyone ends up poorer, a currency war. A floating rate adjusts on its own and nobody cries foul.',
    eg='The handout’s numbers: PI doubles and QI falls to 0.75 QI, so VI′ = 2 × 0.75 = 1.5 VI. PE halves and QE rises to 1.5 QE, so VE′ = 0.5 × 1.5 = 0.75 VE. Import bill up, export revenue down.',

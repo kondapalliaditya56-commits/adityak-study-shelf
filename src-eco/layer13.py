@@ -24,7 +24,7 @@ SEC = {
    hook='Committee 1979 → Act 61 of 1981 → NABARD 12 July 1982. Now fully owned by the Government of India.',
    mn=[dict(kind='sentence', title='The four dates, in order', sentence='Credit Always Needs Support',
             letters=[('C', 'CRAFICARD, 30 March 1979'), ('A', 'Act 61 of 1981'), ('N', 'NABARD born, 12 July 1982'), ('S', 'SHG Bank Linkage Project, 1992')],
-            note='Own memory aid (not from the handout): the sentence is about rural credit, the reason NABARD exists.')]),
+            note='Earlier memory aid (not from the handout): the sentence is about rural credit, the reason NABARD exists.')]),
  '2': dict(
    plain='NABARD wears three hats. As financier it supplies money (refinance and rural infrastructure) and guides district credit plans. As developer it designs and runs schemes and trains artisans. As supervisor it watches cooperative banks and Regional Rural Banks and helps them adopt sound practice and core banking.',
    eg='The handout’s claims: the SHG Bank Linkage Project (1992) “has blossomed into the world’s largest microfinance project”; the Kisan Credit Card was designed by NABARD; it has financed one-fifth of India’s rural infrastructure and pioneered watershed development as climate proofing.',
@@ -64,7 +64,7 @@ SEC = {
    mn=[dict(kind='sentence', title='The legal milestones in order (1978, 1982, 1997, 1999, 2009)', sentence='Protect Chit Savers, Never Betray',
             letters=[('P', 'Prize Chits and Money Circulation Schemes (Banning) Act, 1978'), ('C', 'Chit Funds Act, 1982'), ('S', 'Stop: no new deposit CoR to NBFCs, 1997'),
                      ('N', 'NOF raised from ₹25 lakh to ₹2 crore, April 1999'), ('B', 'Ban: chit funds barred from deposits, August 2009')],
-            note='Own memory aid (not from the handout): the order follows the years; the sentence is about protecting small savers.')]),
+            note='Earlier memory aid (not from the handout): the order follows the years; the sentence is about protecting small savers.')]),
  '11': dict(
    plain='Three kinds of money-collecting scheme, three owners. Collective Investment Schemes (money for units such as time-share or plots) belong to SEBI. Multi-level marketing and direct selling belong to the State Government. Money circulation, pyramid and Ponzi schemes are banned outright by the 1978 Act, and States deal with them. A pyramid pays from new members’ fees; a Ponzi pays old investors from new investors’ money, so both collapse when new money stops.',
    eg='The handout’s Ponzi picture: high-return promises, no asset creation, one depositor’s money is paid as another’s return, the scheme cannot return even the principal and the perpetrators disappear. In a pyramid, the lowest members suffer most.',

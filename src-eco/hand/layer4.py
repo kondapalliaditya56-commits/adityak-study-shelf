@@ -37,7 +37,7 @@ SEC = {
    mn=[dict(kind='word', title='Four ways to sort goods (order is free)', word='EPIC',
             letters=[('E', 'Effect on society (merit vs demerit)'), ('P', 'Price elasticity (necessary vs luxury)'),
                      ('I', 'Income elasticity (normal vs inferior)'), ('C', 'Cross-price (substitute vs complement)')],
-            note='Own memory aid (not from the handout): an EPIC list of how goods are sorted.')]),
+            note='Earlier memory aid (not from the handout): an EPIC list of how goods are sorted.')]),
  '5': dict(
    plain='Ask two questions. Can I stop you using it if you do not pay? Does your use leave less for me? Food: yes and yes, so the market works. A streetlight or national defence: no and no, so nobody pays and everybody waits for someone else (the free-rider problem). That permanent gap is a market failure, and it is why society creates a government with the authority to collect taxes and the duty to provide.',
    eg='The handout’s examples: private goods are food, clothing, cars, electronics; public goods are law and order, defence, administration, streetlights and lighthouses. Government can afford only the most vital ones, prioritised by necessity.',

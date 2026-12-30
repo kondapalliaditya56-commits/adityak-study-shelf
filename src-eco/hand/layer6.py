@@ -34,7 +34,7 @@ SEC = {
    mn=[dict(kind='sentence', title='Seven steps, in order (order matters, so a sentence)', sentence='To Buy Bread, Begin Looking Intently Inside',
             letters=[('T', 'Target group'), ('B', 'Basket (normative)'), ('B', 'Base year (weights, monthly basket)'), ('B', 'Base-year prices collected'),
                      ('L', 'Later-year prices collected'), ('I', 'Inflation = % change, same month'), ('I', 'Index value communicated'),],
-            note='Own memory aid (not from the handout): the sentence is about a basket, which is the whole idea.')]),
+            note='Earlier memory aid (not from the handout): the sentence is about a basket, which is the whole idea.')]),
  '5': dict(
    plain='A raw basket price like ₹11,345 means nothing. So we rescale the base-year basket to a clean 100. Later prices become readable at once: 150 means 50% dearer than the base year, 165 means 65% dearer. The base also gives a fixed yardstick, not a moving one.',
    eg='The handout’s numbers: base March 2015 ₹10,000 (index 100); March 2025 ₹15,000 (index 150); March 2026 ₹16,500 (index 165). Inflation in the last year = (16,500 − 15,000) ÷ 15,000 = 10%. Prices are 65% above 2015.',

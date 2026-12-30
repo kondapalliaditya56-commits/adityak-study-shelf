@@ -44,7 +44,7 @@ SEC = {
    hook='Floor ≤ Minimum ≤ Fair ≤ Living. NRU = frictional + structural + seasonal + voluntary.',
    mn=[dict(kind='sentence', title='The wage ladder (order matters)', sentence='Floors Mean Fair Living',
             letters=[('F', 'Floor wage (Union baseline, Code on Wages 2019)'), ('M', 'Minimum wage (States, survival)'), ('F', 'Fair wage (what industry can afford)'), ('L', 'Living wage (decent life, ignores affordability)')],
-            note='Own memory aid (not from the handout): a floor under the ladder, then fair pay, then a living.')]),
+            note='Earlier memory aid (not from the handout): a floor under the ladder, then fair pay, then a living.')]),
  '7': dict(
    plain='The headline looks great: unemployment falls from 6.0% to 3.2% while more people join the labour force and more people work. But a low UR is only good if the jobs behind it are good. Almost the whole fall came from more agricultural jobs and more self-employment, where productivity is low or workers are vulnerable. Education shows the odd pattern: the more educated, the higher the unemployment.',
    eg='The handout’s productivity table: agriculture 18 (share of GDP) against 46 (share of workers), ₹0.39 per worker; industry 28 and 25, ₹1.12; services 54 and 29, ₹1.86. Graduates: UR 12.9% (2024); at age 20-24 it is 37%.',
@@ -60,7 +60,7 @@ SEC = {
    mn=[dict(kind='sentence', title='The pre-2020 labour laws by year (order matters)', sentence='Tired Plant Inspectors Meet Frightened Employers, Many Complain',
             letters=[('T', 'Trade Unions Act 1926'), ('P', 'Payment of Wages Act 1936'), ('I', 'Industrial Disputes Act 1947'), ('M', 'Minimum Wages Act 1948'),
                      ('F', 'Factories Act 1948'), ('E', 'Employees’ Provident Funds Act 1952'), ('M', 'Maternity Benefit Act 1961'), ('C', 'Contract Labour Act 1970')],
-            note='Own memory aid (not from the handout): the sentence is about the “Inspector Raj” compliance burden the handout describes.')]),
+            note='Earlier memory aid (not from the handout): the sentence is about the “Inspector Raj” compliance burden the handout describes.')]),
  '10': dict(
    plain='Think of each scheme as a patch for one hole. Employers drowning in paperwork: Shram Suvidha. Unorganised workers with no safety net: e-Shram and PM-SYM. Skills that do not match jobs: PMKVY. Too few formal jobs: PLI and ELI. Rural distress and shocks: MGNREGA.',
    eg='PM-SYM: a worker pays e.g. ₹55-200 a month, the government matches it, and the pension is ₹3,000 a month after age 60 (for earners under ₹15,000 a month). e-Shram (2021) gives a Universal Account Number. MGNREGA guarantees 100 days of wage employment.',

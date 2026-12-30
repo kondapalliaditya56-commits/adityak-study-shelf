@@ -3,6 +3,14 @@
  "title": "Economy textbook (Personal Study Edition)",
  "versions": [
   {
+   "v": 2,
+   "file": "v2.pdf",
+   "date": "2026-12-30",
+   "pages": 655,
+   "sha": "8a1d153c68bd7a70",
+   "note": "New-skill textbook rules: no notes column, wider text, current affairs in the right column, earlier-memory-aid labels"
+  },
+  {
    "v": 1,
    "file": "v1.pdf",
    "date": "2026-11-13",
