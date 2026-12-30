@@ -3,6 +3,14 @@
  "title": "Geography handwritten revision notes",
  "versions": [
   {
+   "v": 10,
+   "file": "v10.pdf",
+   "date": "2026-12-30",
+   "pages": 150,
+   "sha": "25ff1ff581b345b9",
+   "note": "v10: heading style A (Caveat Brush) on all 44 chapters"
+  },
+  {
    "v": 9,
    "file": "v9.pdf",
    "date": "2026-12-30",
