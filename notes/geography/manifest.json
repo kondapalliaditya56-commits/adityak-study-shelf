@@ -1,7 +1,15 @@
 {
  "subject": "geography",
- "title": "Geography handwritten revision notes",
+ "title": "Geography handwritten notes",
  "versions": [
+  {
+   "v": 8,
+   "file": "v8.pdf",
+   "date": "2026-12-30",
+   "pages": 64,
+   "sha": "f755a540d6cdbb3c",
+   "note": "Rebuilt short notes: Geomorphology + Climatology, class ink and current affairs integrated"
+  },
   {
    "v": 7,
    "file": "v7.pdf",

@@ -151,15 +151,16 @@ def chapter(c):
     L = c['lens']
     h += '<div class="lens"><div class="lbl">Exam lens</div><div class="two"><div><h5>Prelims hooks</h5><ul class="b">%s</ul></div><div><h5>Mains hooks</h5><ul class="b">%s</ul></div></div><p class="close">%s</p></div>' % (
         ''.join('<li>%s</li>' % hx(x) for x in L['prelims']), ''.join('<li>%s</li>' % hx(x) for x in L['mains']), hx(L['close']))
-    h += '<div class="simple"><div class="lbl">In simple words</div><ul class="b">%s</ul></div>' % ''.join(bul(x, md) for x in c['simple'])
-    h += '<table class="terms"><thead><tr><th>Key term</th><th>In plain words</th></tr></thead><tbody>%s</tbody></table>' % ''.join('<tr><td><b>%s</b></td><td>%s</td></tr>' % (html.escape(a), html.escape(b)) for a, b in c['terms'])
+    if c['simple']: h += '<div class="simple"><div class="lbl">In simple words</div><ul class="b">%s</ul></div>' % ''.join(bul(x, md) for x in c['simple'])
+    if c['terms']: h += '<table class="terms"><thead><tr><th>Key term</th><th>In plain words</th></tr></thead><tbody>%s</tbody></table>' % ''.join('<tr><td><b>%s</b></td><td>%s</td></tr>' % (html.escape(a), html.escape(b)) for a, b in c['terms'])
     vis = [dict(v) for v in c.get('visuals', [])]
     h += ''.join(viz.render(v) for v in vis if v.get('pos') == 'top')
     if not any(v['type'] == 'mnemonic' for v in vis) and c.get('remember'):
         h += '<div class="remember2"><span>Remember it as</span> %s</div>' % md(c['remember'])
     h += notes_html(c['notes'], [v for v in vis if v.get('after')])
     h += pyq_block(c.get('pyq'))
-    h += '<div class="endblk"><div class="lbl">End of chapter &middot; recall and drill</div>'
+    has_end = bool(c.get('recall') or c.get('traps') or c.get('quiz'))
+    h += ('<div class="endblk"><div class="lbl">End of chapter &middot; recall and drill</div>' if has_end else '<div class="endblk">')
     if c.get('recall'):
         h += '<h4>Recall sheet: cover the right column and answer</h4><table class="recall"><tbody>%s</tbody></table>' % ''.join('<tr><td class="q">%s</td><td class="a">%s</td></tr>' % (hx(q), hx(a)) for q, a in c['recall'])
     for t in c.get('traps', []):
