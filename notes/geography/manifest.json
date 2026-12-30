@@ -1,7 +1,15 @@
 {
  "subject": "geography",
- "title": "Geography handwritten notes",
+ "title": "Geography handwritten revision notes",
  "versions": [
+  {
+   "v": 9,
+   "file": "v9.pdf",
+   "date": "2026-12-30",
+   "pages": 149,
+   "sha": "ef5513d9555bcf6c",
+   "note": "v9: all six Geography subjects (44 chapters), short handwritten notes"
+  },
   {
    "v": 8,
    "file": "v8.pdf",
