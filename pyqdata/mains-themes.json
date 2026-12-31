@@ -1,0 +1,1010 @@
+{
+"GS1|Temples and dynastic art (Chola, Pallava, Chandella, Vijayanagara)": {
+"e": 13.7,
+"yrs": 5,
+"last": 2026,
+"c": 16.9
+},
+"GS1|Buddhist, Gandhara and rock-cut art": {
+"e": 2.3,
+"yrs": 5,
+"last": 2020,
+"c": -8.9
+},
+"GS1|Harappan planning and continuity": {
+"e": 2.1,
+"yrs": 3,
+"last": 2025,
+"c": -0.5
+},
+"GS1|Conserving heritage": {
+"e": 0.3,
+"yrs": 1,
+"last": 2018,
+"c": -1.1
+},
+"GS1|Bhakti and Sufi": {
+"e": 1.0,
+"yrs": 3,
+"last": 2021,
+"c": -3.9
+},
+"GS1|Inscriptions, texts and travellers as sources": {
+"e": 2.5,
+"yrs": 4,
+"last": 2026,
+"c": -1.9
+},
+"GS1|Rulers as patrons, syncretism, learning": {
+"e": 2.4,
+"yrs": 4,
+"last": 2025,
+"c": -1.6
+},
+"GS1|Vedic society and economy": {
+"e": 3.7,
+"yrs": 2,
+"last": 2024,
+"c": 5.0
+},
+"GS1|Geography and technology in history": {
+"e": 4.0,
+"yrs": 2,
+"last": 2023,
+"c": 3.9
+},
+"GS1|Company expansion": {
+"e": 1.8,
+"yrs": 2,
+"last": 2022,
+"c": 0.9
+},
+"GS1|Economic impact, famines, artisans": {
+"e": 4.9,
+"yrs": 5,
+"last": 2024,
+"c": 0.6
+},
+"GS1|1857 and tribal resistance": {
+"e": 2.9,
+"yrs": 3,
+"last": 2023,
+"c": 0.5
+},
+"GS1|Administrators and Acts": {
+"e": 2.4,
+"yrs": 4,
+"last": 2026,
+"c": -1.6
+},
+"GS1|Reformers, women and subalterns": {
+"e": 3.2,
+"yrs": 4,
+"last": 2025,
+"c": -0.9
+},
+"GS1|Moderates": {
+"e": 0.7,
+"yrs": 2,
+"last": 2021,
+"c": -2.8
+},
+"GS1|Gandhian mass movements": {
+"e": 3.4,
+"yrs": 3,
+"last": 2026,
+"c": 2.3
+},
+"GS1|Gandhi compared (Tagore, Bose, Ambedkar)": {
+"e": 2.8,
+"yrs": 4,
+"last": 2023,
+"c": -3.3
+},
+"GS1|Social base, women, ideologies": {
+"e": 2.8,
+"yrs": 6,
+"last": 2020,
+"c": -10.8
+},
+"GS1|Transfer of power": {
+"e": 0.7,
+"yrs": 2,
+"last": 2019,
+"c": -2.8
+},
+"GS1|Integration and reorganisation of states": {
+"e": 5.5,
+"yrs": 5,
+"last": 2026,
+"c": 1.8
+},
+"GS1|Nation-building and planning": {
+"e": 5.0,
+"yrs": 3,
+"last": 2026,
+"c": 3.8
+},
+"GS1|Tashkent and Bangladesh": {
+"e": 0.6,
+"yrs": 1,
+"last": 2013,
+"c": -2.2
+},
+"GS1|Revolutions (American, French)": {
+"e": 2.9,
+"yrs": 3,
+"last": 2025,
+"c": 0.2
+},
+"GS1|Industrialisation and economic change": {
+"e": 2.7,
+"yrs": 4,
+"last": 2023,
+"c": -2.7
+},
+"GS1|World wars and inter-war crisis": {
+"e": 3.0,
+"yrs": 3,
+"last": 2024,
+"c": -0.1
+},
+"GS1|Colonialism and decolonisation": {
+"e": 1.2,
+"yrs": 4,
+"last": 2017,
+"c": -4.7
+},
+"GS1|Caste: change, mobility, politics": {
+"e": 9.8,
+"yrs": 7,
+"last": 2026,
+"c": 8.4
+},
+"GS1|Tribes: identity, development, safeguards": {
+"e": 5.0,
+"yrs": 6,
+"last": 2025,
+"c": 0.0
+},
+"GS1|Unity in diversity and cultural continuity": {
+"e": 6.4,
+"yrs": 7,
+"last": 2026,
+"c": -5.3
+},
+"GS1|Secularism": {
+"e": 3.1,
+"yrs": 4,
+"last": 2022,
+"c": -0.3
+},
+"GS1|Communalism": {
+"e": 3.1,
+"yrs": 3,
+"last": 2023,
+"c": -0.3
+},
+"GS1|Regionalism and regional disparity": {
+"e": 3.2,
+"yrs": 4,
+"last": 2024,
+"c": -0.6
+},
+"GS1|Women: work, equality, movements": {
+"e": 5.3,
+"yrs": 7,
+"last": 2024,
+"c": -4.9
+},
+"GS1|Family, marriage and socialisation": {
+"e": 6.2,
+"yrs": 4,
+"last": 2024,
+"c": 6.9
+},
+"GS1|Population and demographic change": {
+"e": 7.0,
+"yrs": 6,
+"last": 2026,
+"c": 3.8
+},
+"GS1|Globalisation and culture, youth, women, elderly": {
+"e": 12.7,
+"yrs": 10,
+"last": 2026,
+"c": 5.1
+},
+"GS1|Digital technology in society": {
+"e": 2.3,
+"yrs": 3,
+"last": 2026,
+"c": -1.3
+},
+"GS1|Urbanisation, smart cities, migration": {
+"e": 9.3,
+"yrs": 10,
+"last": 2025,
+"c": -1.3
+},
+"GS1|Poverty, inequality and development": {
+"e": 7.3,
+"yrs": 6,
+"last": 2025,
+"c": 2.7
+},
+"GS1|Disability and other single asks": {
+"e": 3.0,
+"yrs": 2,
+"last": 2026,
+"c": 4.0
+},
+"GS1|Plate tectonics, volcanoes, earthquakes, tsunami": {
+"e": 5.7,
+"yrs": 7,
+"last": 2025,
+"c": -2.8
+},
+"GS1|Landslides and mountain ecology": {
+"e": 1.7,
+"yrs": 5,
+"last": 2021,
+"c": -6.7
+},
+"GS1|Landforms, rocks and relief": {
+"e": 4.9,
+"yrs": 4,
+"last": 2026,
+"c": 4.3
+},
+"GS1|Urban floods and lost water bodies": {
+"e": 1.1,
+"yrs": 3,
+"last": 2021,
+"c": -4.2
+},
+"GS1|Cyclones, cloudbursts, storms": {
+"e": 8.5,
+"yrs": 4,
+"last": 2026,
+"c": 9.9
+},
+"GS1|Monsoon and local winds": {
+"e": 4.8,
+"yrs": 5,
+"last": 2026,
+"c": 0.8
+},
+"GS1|Atmosphere, deserts, heat, El Nino": {
+"e": 6.3,
+"yrs": 7,
+"last": 2024,
+"c": -1.2
+},
+"GS1|Ice melt, sea level, food security": {
+"e": 4.3,
+"yrs": 6,
+"last": 2025,
+"c": -1.0
+},
+"GS1|Currents, salinity, water masses": {
+"e": 3.4,
+"yrs": 4,
+"last": 2022,
+"c": -1.7
+},
+"GS1|Coral, mangroves, dead zones": {
+"e": 0.9,
+"yrs": 2,
+"last": 2019,
+"c": -3.3
+},
+"GS1|Ocean and coastal resources": {
+"e": 2.9,
+"yrs": 3,
+"last": 2023,
+"c": 0.2
+},
+"GS1|Water: stress, groundwater, rivers": {
+"e": 8.7,
+"yrs": 9,
+"last": 2026,
+"c": -6.6
+},
+"GS1|Minerals and energy, incl. Arctic": {
+"e": 10.8,
+"yrs": 9,
+"last": 2026,
+"c": 0.7
+},
+"GS1|Land use, vegetation, crops": {
+"e": 10.2,
+"yrs": 6,
+"last": 2026,
+"c": 7.0
+},
+"GS1|Location of industries": {
+"e": 3.8,
+"yrs": 7,
+"last": 2025,
+"c": -6.9
+},
+"GS1|Trade routes and economic space": {
+"e": 5.1,
+"yrs": 4,
+"last": 2026,
+"c": 3.5
+},
+"GS1|GIS, drones, satellites": {
+"e": 4.7,
+"yrs": 3,
+"last": 2026,
+"c": 4.9
+},
+"GS2|Article 21, privacy and freedoms": {
+"e": 8.9,
+"yrs": 8,
+"last": 2026,
+"c": 4.4
+},
+"GS2|Amending power and basic structure": {
+"e": 3.3,
+"yrs": 4,
+"last": 2025,
+"c": -1.2
+},
+"GS2|Constitutional morality, Preamble, gender justice, UCC": {
+"e": 5.8,
+"yrs": 5,
+"last": 2025,
+"c": 0.7
+},
+"GS2|Emergency and special provisions": {
+"e": 1.3,
+"yrs": 3,
+"last": 2018,
+"c": -5.0
+},
+"GS2|Centre-State relations": {
+"e": 9.4,
+"yrs": 9,
+"last": 2026,
+"c": -1.6
+},
+"GS2|Governor, ordinances, Article 356": {
+"e": 6.7,
+"yrs": 3,
+"last": 2026,
+"c": 9.0
+},
+"GS2|Delhi and J&K": {
+"e": 2.3,
+"yrs": 3,
+"last": 2025,
+"c": -1.1
+},
+"GS2|Finance Commission and GST": {
+"e": 5.6,
+"yrs": 5,
+"last": 2025,
+"c": 1.6
+},
+"GS2|Panchayats and municipalities": {
+"e": 8.5,
+"yrs": 9,
+"last": 2025,
+"c": 2.1
+},
+"GS2|Women's reservation in politics": {
+"e": 4.1,
+"yrs": 3,
+"last": 2026,
+"c": 3.3
+},
+"GS2|Speaker, defection and the MP's role": {
+"e": 5.5,
+"yrs": 6,
+"last": 2026,
+"c": 2.1
+},
+"GS2|Committees and holding the executive to account": {
+"e": 5.0,
+"yrs": 5,
+"last": 2024,
+"c": 0.0
+},
+"GS2|Houses, joint sittings, privileges": {
+"e": 1.6,
+"yrs": 4,
+"last": 2021,
+"c": -6.4
+},
+"GS2|Appointments and independence": {
+"e": 4.3,
+"yrs": 4,
+"last": 2025,
+"c": 2.8
+},
+"GS2|Judicial activism, PIL, judicial legislation": {
+"e": 7.0,
+"yrs": 6,
+"last": 2026,
+"c": 3.8
+},
+"GS2|Tribunals, Lok Adalats, arbitration": {
+"e": 4.4,
+"yrs": 6,
+"last": 2025,
+"c": -1.6
+},
+"GS2|Cabinet, pardon, ordinances": {
+"e": 1.1,
+"yrs": 2,
+"last": 2015,
+"c": -4.2
+},
+"GS2|India against USA, UK, France": {
+"e": 11.1,
+"yrs": 9,
+"last": 2026,
+"c": 7.4
+},
+"GS2|Election Commission and electoral reform": {
+"e": 6.2,
+"yrs": 5,
+"last": 2026,
+"c": 3.1
+},
+"GS2|RPA: corrupt practices, disputes, disqualification": {
+"e": 4.4,
+"yrs": 4,
+"last": 2025,
+"c": 2.2
+},
+"GS2|Pressure groups and parties": {
+"e": 6.0,
+"yrs": 7,
+"last": 2026,
+"c": 0.2
+},
+"GS2|CAG, Attorney General, SC/ST/BC commissions": {
+"e": 7.3,
+"yrs": 7,
+"last": 2026,
+"c": 2.7
+},
+"GS2|Rights bodies and regulators": {
+"e": 5.1,
+"yrs": 8,
+"last": 2023,
+"c": -12.2
+},
+"GS2|E-governance and digital delivery": {
+"e": 8.6,
+"yrs": 10,
+"last": 2025,
+"c": 1.5
+},
+"GS2|Citizens' charter, accountability, participation": {
+"e": 7.0,
+"yrs": 6,
+"last": 2026,
+"c": -3.7
+},
+"GS2|Civil services: role and reform": {
+"e": 4.4,
+"yrs": 6,
+"last": 2026,
+"c": -1.6
+},
+"GS2|SHGs and microfinance": {
+"e": 2.1,
+"yrs": 6,
+"last": 2021,
+"c": -8.3
+},
+"GS2|NGOs, trusts, donors, civil society": {
+"e": 7.1,
+"yrs": 7,
+"last": 2025,
+"c": -0.5
+},
+"GS2|Policy design and single schemes": {
+"e": 5.7,
+"yrs": 7,
+"last": 2024,
+"c": -2.8
+},
+"GS2|Public health system": {
+"e": 4.1,
+"yrs": 7,
+"last": 2024,
+"c": -4.2
+},
+"GS2|Education, skills, human capital": {
+"e": 10.0,
+"yrs": 8,
+"last": 2026,
+"c": 4.1
+},
+"GS2|Poverty, hunger, malnutrition": {
+"e": 8.0,
+"yrs": 9,
+"last": 2026,
+"c": -3.8
+},
+"GS2|Welfare design and delivery": {
+"e": 9.2,
+"yrs": 6,
+"last": 2026,
+"c": 6.8
+},
+"GS2|Women, children, disabled, tribes": {
+"e": 7.8,
+"yrs": 6,
+"last": 2026,
+"c": 4.8
+},
+"GS2|China: BRI, trade, South China Sea": {
+"e": 3.2,
+"yrs": 4,
+"last": 2026,
+"c": -0.6
+},
+"GS2|Sri Lanka, Maldives, Pakistan, Bangladesh, Afghanistan": {
+"e": 5.6,
+"yrs": 5,
+"last": 2024,
+"c": -2.2
+},
+"GS2|Neighbourhood doctrines and Act East": {
+"e": 1.0,
+"yrs": 3,
+"last": 2016,
+"c": -3.9
+},
+"GS2|Quad, SCO, BRICS, BIMSTEC, I2U2, AUKUS": {
+"e": 9.8,
+"yrs": 6,
+"last": 2026,
+"c": 4.6
+},
+"GS2|USA, Russia, Japan, Europe": {
+"e": 5.9,
+"yrs": 7,
+"last": 2024,
+"c": -3.3
+},
+"GS2|Africa, Central Asia, West Asia and energy": {
+"e": 6.8,
+"yrs": 6,
+"last": 2025,
+"c": 0.6
+},
+"GS2|UN, WTO, WHO, IMO and reform": {
+"e": 10.4,
+"yrs": 11,
+"last": 2025,
+"c": -5.4
+},
+"GS2|Diaspora": {
+"e": 4.4,
+"yrs": 4,
+"last": 2026,
+"c": 2.2
+},
+"GS2|India's place in a changing order": {
+"e": 4.1,
+"yrs": 3,
+"last": 2025,
+"c": 3.3
+},
+"GS3|Growth, GDP, savings, trade shocks": {
+"e": 4.7,
+"yrs": 7,
+"last": 2025,
+"c": -10.5
+},
+"GS3|Employment, informality, labour reform": {
+"e": 10.0,
+"yrs": 6,
+"last": 2024,
+"c": 7.8
+},
+"GS3|Inclusive growth and financial inclusion": {
+"e": 8.4,
+"yrs": 10,
+"last": 2026,
+"c": -1.7
+},
+"GS3|Money, inflation, digital economy": {
+"e": 4.5,
+"yrs": 3,
+"last": 2026,
+"c": 6.0
+},
+"GS3|GST and taxation": {
+"e": 1.6,
+"yrs": 4,
+"last": 2020,
+"c": -6.1
+},
+"GS3|Budget, FRBM, fiscal health": {
+"e": 4.0,
+"yrs": 6,
+"last": 2025,
+"c": -3.9
+},
+"GS3|Manufacturing, PLI, semiconductors, MSME, startups": {
+"e": 9.6,
+"yrs": 6,
+"last": 2026,
+"c": 5.4
+},
+"GS3|FDI, SEZ, liberalisation": {
+"e": 1.6,
+"yrs": 4,
+"last": 2016,
+"c": -6.4
+},
+"GS3|Energy security and renewables": {
+"e": 6.6,
+"yrs": 7,
+"last": 2026,
+"c": -2.3
+},
+"GS3|Transport, PPP, urban infrastructure": {
+"e": 5.8,
+"yrs": 7,
+"last": 2024,
+"c": -3.1
+},
+"GS3|Crop diversification, revolutions, farming systems": {
+"e": 13.1,
+"yrs": 11,
+"last": 2026,
+"c": -0.3
+},
+"GS3|Irrigation and water-use efficiency": {
+"e": 3.6,
+"yrs": 5,
+"last": 2024,
+"c": -2.3
+},
+"GS3|E-technology and farm credit": {
+"e": 2.2,
+"yrs": 3,
+"last": 2023,
+"c": -0.8
+},
+"GS3|Marketing and supply chain": {
+"e": 6.1,
+"yrs": 6,
+"last": 2026,
+"c": 3.4
+},
+"GS3|Food processing industry": {
+"e": 5.4,
+"yrs": 7,
+"last": 2025,
+"c": -1.4
+},
+"GS3|Subsidies, MSP, insurance and WTO": {
+"e": 6.2,
+"yrs": 7,
+"last": 2026,
+"c": -0.7
+},
+"GS3|PDS, buffer stock, millets, NFSA": {
+"e": 6.3,
+"yrs": 5,
+"last": 2024,
+"c": 2.6
+},
+"GS3|Land reforms, ceilings, acquisition, leasing": {
+"e": 4.6,
+"yrs": 7,
+"last": 2024,
+"c": -2.4
+},
+"GS3|Space missions, telescopes, navigation": {
+"e": 10.2,
+"yrs": 8,
+"last": 2026,
+"c": 7.0
+},
+"GS3|Nuclear, fusion and clean energy tech": {
+"e": 4.9,
+"yrs": 3,
+"last": 2026,
+"c": 4.3
+},
+"GS3|Defence and everyday science": {
+"e": 2.5,
+"yrs": 6,
+"last": 2021,
+"c": -9.7
+},
+"GS3|AI, data protection, digital systems": {
+"e": 7.7,
+"yrs": 5,
+"last": 2026,
+"c": 5.1
+},
+"GS3|Biotechnology and vaccines": {
+"e": 8.3,
+"yrs": 7,
+"last": 2026,
+"c": 2.9
+},
+"GS3|Nanotechnology": {
+"e": 2.9,
+"yrs": 3,
+"last": 2025,
+"c": 0.5
+},
+"GS3|Public health technology and drugs": {
+"e": 2.6,
+"yrs": 4,
+"last": 2022,
+"c": -2.2
+},
+"GS3|IPR and traditional knowledge": {
+"e": 2.9,
+"yrs": 5,
+"last": 2024,
+"c": -3.6
+},
+"GS3|Climate commitments and mitigation": {
+"e": 11.9,
+"yrs": 6,
+"last": 2025,
+"c": 8.2
+},
+"GS3|Biodiversity, wetlands, carrying capacity": {
+"e": 5.1,
+"yrs": 4,
+"last": 2026,
+"c": -0.6
+},
+"GS3|Air, water, oil and solid-waste pollution": {
+"e": 8.3,
+"yrs": 9,
+"last": 2026,
+"c": 2.6
+},
+"GS3|Groundwater, freshwater and river linking": {
+"e": 6.5,
+"yrs": 4,
+"last": 2025,
+"c": 5.8
+},
+"GS3|EIA, mining and displacement": {
+"e": 5.3,
+"yrs": 7,
+"last": 2025,
+"c": -1.1
+},
+"GS3|Frameworks: Sendai, resilience, community": {
+"e": 7.4,
+"yrs": 6,
+"last": 2026,
+"c": 2.4
+},
+"GS3|Floods, cloudbursts, dam failure": {
+"e": 5.9,
+"yrs": 4,
+"last": 2024,
+"c": 4.2
+},
+"GS3|Landslides, earthquakes, tsunami": {
+"e": 1.9,
+"yrs": 4,
+"last": 2021,
+"c": -7.5
+},
+"GS3|Coastal erosion and drought": {
+"e": 2.6,
+"yrs": 2,
+"last": 2022,
+"c": 1.6
+},
+"GS3|Left-wing extremism": {
+"e": 5.1,
+"yrs": 6,
+"last": 2025,
+"c": -0.3
+},
+"GS3|Terrorism and J&K": {
+"e": 8.6,
+"yrs": 9,
+"last": 2026,
+"c": -6.3
+},
+"GS3|North-East and mob violence": {
+"e": 2.9,
+"yrs": 2,
+"last": 2025,
+"c": 0.2
+},
+"GS3|Cyber security, social media, fake news": {
+"e": 8.8,
+"yrs": 11,
+"last": 2026,
+"c": -3.1
+},
+"GS3|Money laundering, narco-terror, organised crime": {
+"e": 8.4,
+"yrs": 7,
+"last": 2026,
+"c": 6.1
+},
+"GS3|Land border management": {
+"e": 8.3,
+"yrs": 9,
+"last": 2026,
+"c": -5.2
+},
+"GS3|Maritime and coastal security": {
+"e": 4.1,
+"yrs": 3,
+"last": 2025,
+"c": 3.6
+},
+"GS3|Agencies and AFSPA": {
+"e": 2.6,
+"yrs": 2,
+"last": 2023,
+"c": 1.6
+},
+"GS4|Essence, dimensions, means and ends": {
+"e": 9.1,
+"yrs": 10,
+"last": 2026,
+"c": -4.2
+},
+"GS4|AI, digital and online ethics": {
+"e": 6.5,
+"yrs": 6,
+"last": 2026,
+"c": 5.8
+},
+"GS4|Human values, family, education, gender": {
+"e": 3.5,
+"yrs": 6,
+"last": 2023,
+"c": -5.8
+},
+"GS4|Medical and environmental ethics": {
+"e": 5.0,
+"yrs": 3,
+"last": 2026,
+"c": 3.8
+},
+"GS4|Attitude, influence, persuasion": {
+"e": 3.2,
+"yrs": 7,
+"last": 2022,
+"c": -4.7
+},
+"GS4|Emotional intelligence, anger, hatred": {
+"e": 3.5,
+"yrs": 7,
+"last": 2023,
+"c": -5.8
+},
+"GS4|Quotation questions": {
+"e": 25.0,
+"yrs": 12,
+"last": 2026,
+"c": 3.8
+},
+"GS4|Teachings: Gandhi, Buddha, Mahavir, Nanak, Rawls": {
+"e": 7.1,
+"yrs": 6,
+"last": 2026,
+"c": 3.6
+},
+"GS4|Foundational values: integrity, impartiality, empathy": {
+"e": 14.3,
+"yrs": 11,
+"last": 2026,
+"c": -1.0
+},
+"GS4|Law, rules, conscience and discretion": {
+"e": 8.5,
+"yrs": 9,
+"last": 2026,
+"c": -2.0
+},
+"GS4|Dilemmas and conflict of interest": {
+"e": 10.9,
+"yrs": 9,
+"last": 2026,
+"c": 4.2
+},
+"GS4|International ethics and war": {
+"e": 8.6,
+"yrs": 9,
+"last": 2026,
+"c": 5.6
+},
+"GS4|Corporate governance and CSR": {
+"e": 3.3,
+"yrs": 3,
+"last": 2023,
+"c": 2.9
+},
+"GS4|Codes of ethics and conduct": {
+"e": 3.5,
+"yrs": 4,
+"last": 2025,
+"c": 1.8
+},
+"GS4|RTI, audit, charters, whistle-blowers": {
+"e": 4.7,
+"yrs": 6,
+"last": 2022,
+"c": -2.7
+},
+"GS4|Probity, public service, good governance": {
+"e": 9.7,
+"yrs": 8,
+"last": 2024,
+"c": 1.1
+},
+"GS4|Public funds and corruption": {
+"e": 2.9,
+"yrs": 5,
+"last": 2025,
+"c": -3.6
+},
+"GS4|Pressure, corruption and conflict of interest": {
+"e": 30.8,
+"yrs": 12,
+"last": 2026,
+"c": 4.8
+},
+"GS4|Welfare delivery: rules against compassion": {
+"e": 11.8,
+"yrs": 6,
+"last": 2026,
+"c": 0.9
+},
+"GS4|Development, environment and displacement": {
+"e": 15.5,
+"yrs": 7,
+"last": 2025,
+"c": 2.1
+},
+"GS4|Disaster and crisis leadership": {
+"e": 8.2,
+"yrs": 6,
+"last": 2025,
+"c": -0.9
+},
+"GS4|Law and order, borders, policing": {
+"e": 16.6,
+"yrs": 6,
+"last": 2026,
+"c": 13.3
+},
+"GS4|Workplace, gender and social conflict": {
+"e": 13.1,
+"yrs": 7,
+"last": 2023,
+"c": -4.1
+},
+"GS4|Medical, corporate and arms-trade ethics": {
+"e": 18.4,
+"yrs": 8,
+"last": 2026,
+"c": 6.1
+},
+"GS4|Integrity systems, RTI, whistle-blowing, civic duty": {
+"e": 6.4,
+"yrs": 6,
+"last": 2019,
+"c": -25.0
+}
+}
