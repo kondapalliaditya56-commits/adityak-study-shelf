@@ -3,6 +3,14 @@
  "title": "Geography textbook (Personal Study Edition)",
  "versions": [
   {
+   "v": 2,
+   "file": "v2.pdf",
+   "date": "2026-12-31",
+   "pages": 428,
+   "sha": "8169089b5df853ff",
+   "note": "v2: margin notes shown as separate class-note boxes"
+  },
+  {
    "v": 1,
    "file": "v1.pdf",
    "date": "2026-12-30",

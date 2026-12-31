@@ -3,6 +3,14 @@
  "title": "Geography handwritten revision notes",
  "versions": [
   {
+   "v": 12,
+   "file": "v12.pdf",
+   "date": "2026-12-31",
+   "pages": 154,
+   "sha": "841bb76e5208291f",
+   "note": "v12: margin notes as separate class notes"
+  },
+  {
    "v": 11,
    "file": "v11.pdf",
    "date": "2026-12-30",
