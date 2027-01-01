@@ -112,7 +112,50 @@
   };
   E.reasons = function () { var o = {}, b = this.S.b; Object.keys(b).forEach(function (k) { ((b[k] && b[k].rs) || []).forEach(function (r) { o[r] = (o[r] || 0) + 1; }); }); return o; };
 
+
+  /* ---- recall: every finished topic becomes a recall topic ---- */
+  var RSUB = { 'Modern History': 'Modern India', 'Ancient, Medieval, Art & Culture': 'Ancient & Medieval', 'Environment (mapping)': 'Environment' };
+  function rname(sub, s) { sub = String(sub || ''); var i = sub.indexOf(' - '); if (i > 0 && i < 50 && s && sub.indexOf(s) === 0) sub = sub.slice(i + 3); return sub.slice(0, 160); }
+  E.recallWants = function () {
+    var t = this, b = this.S.b, w = {};
+    Object.keys(b).forEach(function (k) {
+      var r = b[k], p = k.split('|'), x = t.by[p[0]]; if (!r || !x || !(r.st === 'D' && !r.nr || r.st === 'P' && r.rc)) return;
+      function put(id, s, n, c) { n = rname(n, s); if (n) w['st-' + id] = { s: RSUB[s] || s, n: n, p: 'H', c: c, u: r.u || 1 }; }
+      if (p[1] === 'b1' || p[1] === 'b2') { var ov = t.S.tp[k] || {}, s = ov.s || x[p[1]].s; put(k, s, r.sub || ov.t || x[p[1]].t, p[0]); }
+      else if (p[1] === 'so') { if (x.pm && t.doneN('Sociology') >= t.total('Sociology') && !/^Sociology/.test(r.sub || '')) put(k, x.pm.s, r.sub || x.pm.t, p[0]); else put(k, 'Sociology', r.sub || 'Sociology class', p[0]); }
+      else if (p[1] === 'bl') { if (!x.bl && r.k && r.n > 0) put(k, r.k, r.sub || r.k + ' class', p[0]); }
+      else if (/^l[12]$/.test(p[1])) {
+        (r.it || []).forEach(function (q) { var z = q.split('|'), y = t.by[z[0]]; if (!y) return; if (z[1] === 'b1' || z[1] === 'b2') { var o = t.S.tp[q] || {}; put(q, o.s || y[z[1]].s, o.t || y[z[1]].t, p[0]); } else if (z[1] === 'so') put(q, 'Sociology', 'Sociology class (missed on ' + dm(z[0]) + ')', p[0]); });
+        if (r.k && r.n > 0) put(k, r.k, r.sub || r.k + ' class', p[0]);
+      }
+    }); return w;
+  };
+  /* what to recall on each of the next n days; overdue topics count for today */
+  E.recallDays = function (topics, n) {
+    var td = this.today(), a = []; for (var i = 0; i < n; i++) a.push({ d: add(td, i), t: [] });
+    Object.keys(topics || {}).forEach(function (k) { var t = topics[k]; if (!t || t.del || !t.nx) return; var i = Math.max(0, diff(t.nx, td)); if (i < n) a[i].t.push(t.s + ': ' + t.n); }); return a;
+  };
+
   /* ---- rows for the sheets ---- */
+  function ser(k) { return diff(k, '1899-12-30'); }
+  E.cell = function (k, id) { var r = this.rec(k + '|' + id), t = this; if (r) return r.st !== 'D' && r.rec ? 'Recovered' : STN[r.st]; var s = this.slots(k).filter(function (z) { return z.id === id; })[0]; return s && (COUNT[id] && this.ended(s)) ? 'To mark' : ''; };
+  E.goesTo = function (k) { var p = this.project(), a = []; p.miss.forEach(function (m) { if (m.d !== k) return; var x = m.on ? 'Sun ' + dm(m.on) : 'No Sunday left'; if (a.indexOf(x) < 0) a.push(x); }); var b = this.S.b; Object.keys(b).forEach(function (q) { if (q.indexOf(k + '|') === 0 && b[q] && b[q].rec && b[q].st && b[q].st !== 'D') { var x = 'Recovered ' + dm(b[q].rec); if (a.indexOf(x) < 0) a.push(x); } }); return a.join(', '); };
+  E.trackerRows = function () {
+    var t = this, P = this.P, pj = this.project().b;
+    return P.days.map(function (x) {
+      var k = x.d, pre = k < P.start, T = function (id) { var o = pj[k + '|' + id]; return o ? o.t : ''; }, B = function (id) { if (!x[id]) return ''; var ov = t.S.tp[k + '|' + id]; return ((ov && ov.s) || x[id].s) + ': ' + ((ov && ov.t) || x[id].t); }, c, rs = [], dn = 0, tot = 0;
+      if (pre) c = [B('b1'), t.cell(k, 'b1') || 'To mark', B('b2'), t.cell(k, 'b2') || 'To mark', '', '', '', '', ''];
+      else if (x.kind === 'sun') c = [T('ts'), t.cell(k, 'ts'), 'Life 1: ' + T('l1'), t.cell(k, 'l1'), '', 'Life 2: ' + T('l2'), t.cell(k, 'l2'), T('so'), t.cell(k, 'so')];
+      else if (x.kind === 'exam') c = ['EXAM: ' + x.ex, '', '', '', '', '', '', T('so'), t.cell(k, 'so')];
+      else c = [B('b1'), t.cell(k, 'b1'), B('b2'), t.cell(k, 'b2'), t.cell(k, 'mq'), T('bl'), t.cell(k, 'bl'), T('so'), t.cell(k, 'so')];
+      (pre ? [{ id: 'b1' }, { id: 'b2' }] : t.slots(k)).forEach(function (s) { if (!COUNT[s.id]) return; tot++; var r = t.rec(k + '|' + s.id); if (r && r.st === 'D') dn++; ((r && r.rs) || []).forEach(function (z) { if (rs.indexOf(z) < 0) rs.push(z); }); });
+      return [ser(k), pre ? 'Before start' : 'Week ' + x.w].concat(c, [dn + ' of ' + tot, pre ? '' : Math.round(t.dayMin(k) / 6) / 10 || '', rs.join(', '), t.goesTo(k)]);
+    });
+  };
+  E.allLog = function () { var t = this, a = []; this.P.days.forEach(function (x) { a = a.concat(t.logRows(x.d)); }); return a; };
+  E.subjectStats = function (s) { var t = this, r = [0, 0, 0]; this.P.days.forEach(function (x) { if (x.d >= '2027-04-01') return; ['b1', 'b2'].forEach(function (id) { if (!x[id]) return; var k = x.d + '|' + id, ov = t.S.tp[k], n = (ov && ov.s) || x[id].s; if ((n === 'Science & Tech' ? 'Science & Technology' : n) !== s) return; r[0]++; var q = t.rec(k); if (q && (q.st === 'D' || q.rec)) r[1]++; else if (q) r[2]++; }); }); return r; };
+  E.recallRows = function (topics) { return Object.keys(topics || {}).map(function (k) { return topics[k]; }).filter(function (t) { return t && !t.del; }).sort(function (a, b) { return (a.nx || '9') < (b.nx || '9') ? -1 : 1; }).map(function (t) { return [t.s, t.n, ser(t.c), t.nx ? ser(t.nx) : '', t.nx ? 'Recall ' + ((t.st || 0) + 1) + ' of 6' : 'Mastered', (t.r || []).length, (t.r || []).length ? ser(t.r[t.r.length - 1]) : '', { H: 'High', M: 'Medium', L: 'Low' }[t.p] || '']; }); };
+  E.weekStats = function () { var a = []; for (var w = 1; w <= 21; w++) { var s = this.week(w), x = this.S.wk[w] || {}; a.push([w, s.done, s.part, s.miss, Math.round(s.min / 6) / 10, x.pc != null && x.pc !== '' ? +x.pc : '']); } return a; };
   function dot(k) { var a = k.split('-'); return a[2] + '.' + a[1] + '.' + a[0]; }
   E.accRow = function (k) {
     var t = this, w = this.S.b[k + '|wk'], row = [dot(k), WD[dow(k)], (w && w.st !== 'M' && w.f) || ''];
@@ -124,14 +167,14 @@
   };
   var STN = { D: 'Done', P: 'Partly', M: 'Not done' };
   E.logRows = function (k) {
-    var t = this, pr = this.project(); return this.slots(k).filter(function (s) { return t.rec(s.key); }).map(function (s) { var r = t.rec(s.key), o = pr.b[s.key]; return [s.key, dot(k), WD[dow(k)], s.n, o ? o.t : '', STN[r.st], r.st === 'M' ? '' : r.f || s.f, r.st === 'M' ? '' : r.t || s.t, r.st === 'M' ? '' : r.sub || '', (r.rs || []).join(', '), r.nt || '', r.rec ? dot(r.rec) : '']; });
+    var t = this, pr = this.project(), pre = k < this.P.start; return this.slots(k).filter(function (s) { return t.rec(s.key); }).map(function (s) { var r = t.rec(s.key), o = pr.b[s.key]; return [s.key, dot(k), WD[dow(k)], pre ? 'Catch-up' : s.n, pre ? t.by[k][s.id].s + ': ' + t.by[k][s.id].t : o ? o.t : '', STN[r.st], r.st === 'M' || pre ? '' : r.f || s.f, r.st === 'M' || pre ? '' : r.t || s.t, r.st === 'M' ? '' : r.sub || '', (r.rs || []).join(', '), r.nt || '', r.rec ? dot(r.rec) : '', r.st !== 'D' && !r.rec && COUNT[s.id] ? (pr.miss.filter(function (m) { return m.key === s.key; }).map(function (m) { return m.on ? 'Sunday ' + dm(m.on) : 'No Sunday left'; })[0] || '') : '']; });
   };
   E.targets = function (k) { var pr = this.project(), a = [], t = this; this.slots(k).forEach(function (s) { if (s.id === 'wk' || s.id === 'rc') return; var o = pr.b[s.key], r = t.rec(s.key); if (o) a.push({ k: s.key, t: (/^(b1|b2)$/.test(s.id) ? o.s + ': ' : '') + o.t, st: r ? r.st : '' }); }); return a; };
   E.journalRow = function (k) {
     var j = this.S.j[k] || {}, tg = this.targets(k), dn = tg.filter(function (x) { return x.st === 'D'; }).length, h = Math.round(this.dayMin(k) / 6) / 10;
     return [dot(k), WD[dow(k)], diff(this.P.exam, k), j.af || '', tg.map(function (x) { return (x.st === 'D' ? '[x] ' : x.st === 'P' ? '[~] ' : '[ ] ') + x.t; }).join('\n'), j.pn || '', dn + ' of ' + tg.length, j.sc != null && j.sc !== '' ? +j.sc : '', j.hr != null && j.hr !== '' ? +j.hr : (h || ''), j.r1 || '', j.r2 || '', j.r3 || '', j.br || '', j.df || '', j.fi || '', j.pr || '', j.ha || '', j.st || '', j.im || '', j.md ? ['', 'Low', 'Okay', 'Good'][j.md] : ''];
   };
-  E.weekRow = function (w) { var d = weekDays(w), x = this.S.wk[w] || {}, s = this.week(w), pend = this.pending().filter(function (m) { return m.d <= d[6]; }).length; return ['Week ' + w, dm(w === 1 ? '2026-12-29' : d[0]) + ' to ' + dm(d[6]), dot(d[6]), x.sc || '', x.pc != null && x.pc !== '' ? +x.pc : '', (x.lm || []).join(', '), x.fx || '', x.wn || '', x.cr || '', s.days, x.ok || (pend ? 'Backlog' : 'On track'), s.miss]; };
+  E.weekRow = function (w) { var d = weekDays(w), x = this.S.wk[w] || {}, s = this.week(w), pend = this.pending().filter(function (m) { return m.d <= d[6]; }).length; return ['Week ' + w, dm(w === 1 ? '2026-12-29' : d[0]) + ' to ' + dm(d[6]), dot(d[6]), x.sc || '', x.pc != null && x.pc !== '' ? +x.pc : '', (x.lm || []).join(', '), x.fx || '', x.wn || '', x.cr || '', s.days, x.ok || (!this.S.wk[w] && d[0] > this.today() ? '' : pend ? 'Backlog' : 'On track'), s.miss]; };
   E.monthRow = function (m) { var x = this.S.mo[m] || {}, a = this.monthAuto(m); return [({ '2027-01': 'Dec and January', '2027-02': 'February', '2027-03': 'March', '2027-04': 'April', '2027-05': 'May' })[m] || m, x.g1 || '', x.g2 || '', x.g3 || '', x.hb || '', (x.sf || []).join(', '), a.days, a.tests, a.best === null ? '' : a.best, x.wa || '', x.ln || '', x.rt || '']; };
   E.monthAuto = function (m) { var t = this, n = 0, ts = 0, best = null; this.P.days.forEach(function (x) { if (x.d.slice(0, 7) === m && t.dayMin(x.d) > 0) n++; }); Object.keys(this.S.wk).forEach(function (w) { var x = t.S.wk[w], s = weekDays(+w)[6]; if (x && s.slice(0, 7) === m && x.pc != null && x.pc !== '') { ts++; best = best === null ? +x.pc : Math.max(best, +x.pc); } }); return { days: n, tests: ts, best: best }; };
   E.backlogRows = function () { var t = this, p = this.project(); return this.P.backlog.map(function (b) { return b.s; }).concat(['Sociology']).map(function (s) { var n = t.total(s), d = t.doneN(s), f = p.fin[s]; return [s === 'Sociology' ? 'Sociology (daily)' : s, n, d, Math.max(0, n - d), f === 'done' ? 'Finished' : f ? dm(f) + ' ' + f.slice(0, 4) : 'Not before Prelims at this pace']; }); };

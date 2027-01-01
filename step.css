@@ -44,3 +44,4 @@ p.sx-p{margin:0;font:15px/1.55 var(--sans);color:var(--ink);max-width:70ch}
 .sx-err{margin:0;color:var(--red);font:600 14.5px var(--sans)}.sx-err:empty{display:none}
 .sx-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:99996;background:#1f2a2a;color:#fff;border-radius:12px;padding:11px 16px;font:600 14.5px var(--sans);max-width:90vw}
 body:has(.sx-ov) .ssf-pill,body:has(.sx-ov) .dnav{display:none!important}
+.sx-bd>.sx-rc{color:var(--acc);font-weight:600}a.hb{text-decoration:none;display:inline-flex;align-items:center}

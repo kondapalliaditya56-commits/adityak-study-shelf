@@ -11,7 +11,15 @@
   function load() { try { S = JSON.parse(get(LS)); } catch (e) { S = null; } var f = C.fresh(); S = S && S.v ? S : f; Object.keys(f).forEach(function (k) { if (S[k] == null) S[k] = f[k]; }); }
   function eng() { en = new C.Engine(P, S, new Date()); return en; }
   function dirty(k) { var d = {}; try { d = JSON.parse(get(LD) || '{}'); } catch (e) {} [].concat(k).forEach(function (x) { d[x] = 1; }); put(LD, JSON.stringify(d)); }
-  function save(sec, key, val, mark) { val.u = Date.now(); S[sec][key] = val; put(LS, JSON.stringify(S)); dirty(mark || sec + ':' + key); eng(); render(); clearTimeout(syncT); syncT = setTimeout(sync, 1500); }
+  /* finished topics go to the Recall tab; an answer changed back to Not done takes its untouched topic out again */
+  function autoRecall() {
+    var R = window.ssRecall; if (!R || !P) return false; var w = en.recallWants(), ch = false, all = R.all();
+    Object.keys(w).forEach(function (id) { if (R.ensure(id, w[id])) ch = true; });
+    Object.keys(all).forEach(function (id) { if (id.indexOf('st-') || w[id]) return; var r = S.b[id.slice(3)]; if (r && R.drop(id, r.u || 1)) ch = true; });
+    if (ch) { dirty('rc'); R.commit(); } return ch;
+  }
+  function rcOf(k) { var t = window.ssRecall && window.ssRecall.all()['st-' + k]; return t && !t.del ? t : null; }
+  function save(sec, key, val, mark) { val.u = Date.now(); S[sec][key] = val; put(LS, JSON.stringify(S)); dirty(mark || sec + ':' + key); eng(); autoRecall(); render(); clearTimeout(syncT); syncT = setTimeout(sync, 1500); }
   var TINT = { Geography: 'g', Economy: 'e', 'Science & Tech': 's', Environment: 'v', 'Environment (mapping)': 'v', Polity: 'p', 'Modern History': 'h', CSAT: 'c', 'Ancient, Medieval, Art & Culture': 'a', Mapping: 'm', Sociology: 'o', 'Indian Society': 'o', Ethics: 'c', 'Group-I revision': 'x', 'Group-II revision': 'x', Exam: 'x', Test: 't', PYQs: 't', Life: 'l' };
   function tag(s) { return '<span class="sx-tag sx-' + (TINT[s] || 'n') + '">' + esc(s) + '</span>'; }
   var ST = { D: ['Done', 'zd'], P: ['Partly', 'zp'], M: ['Not done', 'zm'] };
@@ -33,6 +41,7 @@
   function blockRow(s, o, act) {
     var r = en.rec(s.key), lv = en.live(s), ed = en.ended(s), core = C.COUNT[s.id], h = '<li class="sx-row' + (lv ? ' live' : '') + (r ? ' s' + r.st : '') + '"><time>' + C.t12(s.f).replace(' ', '&nbsp;') + '<br><small>' + C.t12(s.t).replace(' ', '&nbsp;') + '</small></time><div class="sx-bd"><div class="sx-nm">' + (o.s ? tag(o.s === 'Life' ? (s.id === 'l1' ? 'Life 1' : 'Life 2') : o.s) : '') + (lv ? '<em>Now</em>' : '') + (r ? '<em class="sx-st ' + ST[r.st][1] + '">' + ST[r.st][0] + (r.rec ? ', recovered' : '') + '</em>' : (ed && core ? '<em class="sx-st zq">Answer pending</em>' : '')) + '</div><b>' + esc(o.t) + '</b>' + (s.n && /^(b1|b2|bl|so|ts|wk|rc)$/.test(s.id) && o.t !== s.n ? '<small>' + esc(s.n) + '</small>' : '');
     if (r && r.rs && r.rs.length) h += '<small>Reason: ' + esc(r.rs.join(', ')) + '</small>';
+    var rt = r && rcOf(s.key); if (rt) h += '<small class="sx-rc">' + (rt.nx ? 'In Recall, next on ' + C.dm(rt.nx) : 'In Recall, mastered') + '</small>';
     if (act && s.id !== 'ex') h += '<div class="sx-acts">' + (r ? '<button type="button" class="hb sm" data-sx="ans" data-k="' + s.key + '" data-v="' + r.st + '">Edit</button>' : '<button type="button" class="hb sm pri" data-sx="ans" data-k="' + s.key + '" data-v="D">Done</button>' + (core ? '<button type="button" class="hb sm" data-sx="ans" data-k="' + s.key + '" data-v="P">Partly</button><button type="button" class="hb sm" data-sx="ans" data-k="' + s.key + '" data-v="M">Not done</button>' : '')) + '</div>';
     return h + '</div></li>';
   }
@@ -49,7 +58,7 @@
     } else if (x) h += '<section class="sx-now"><small>Day over</small><h2>' + hrs(en.dayMin(td)) + ' studied today</h2><p>Close your books with the journal, then sleep.</p><div class="sx-acts"><button type="button" class="hb pri" data-sx="jr" data-d="' + td + '">Fill tonight\'s journal</button></div></section>';
     else h += '<section class="sx-now"><small>' + dl(td) + '</small><h2>' + esc(rangeOf(td)) + '</h2><p>The STEP plan ended with the Prelims. Rest first, then plan Mains.</p></section>';
     if (un.length) h += '<section class="hcard sx-ask"><div class="hh"><div><small>Waiting for your answer</small><h2>' + un.length + ' block' + (un.length > 1 ? 's' : '') + ' to mark</h2></div>' + (un.length > 2 ? '<button type="button" class="hb sm" data-sx="askall">' + (openAsk ? 'Show fewer' : 'Show all') + '</button>' : '') + '</div><ul class="sx-list">' + (openAsk ? un : un.slice(-2)).map(function (z) { var oo = pj.b[z.key]; return '<li class="sx-row"><time>' + (z.d === td ? 'Today' : C.dm(z.d)) + '<br><small>' + C.t12(z.f) + '</small></time><div class="sx-bd"><b>Did you finish: ' + esc(oo.t) + '?</b><div class="sx-acts"><button type="button" class="hb sm pri" data-sx="ans" data-k="' + z.key + '" data-v="D">Yes, done</button><button type="button" class="hb sm" data-sx="ans" data-k="' + z.key + '" data-v="P">Partly</button><button type="button" class="hb sm" data-sx="ans" data-k="' + z.key + '" data-v="M">No</button></div></div></li>'; }).join('') + '</ul></section>';
-    if (cu.length && td <= '2027-01-17') h += '<section class="hcard sx-ask"><div class="hh"><div><small>Before you started</small><h2>STEP targets of 30 Dec to 1 Jan</h2></div></div><p class="hmut">STEP began on 30 December. Tell me what is already done. Anything not done goes to Sunday as a short 75-minute catch-up and does not cost a life.</p><ul class="sx-list">' + cu.map(function (d) { return ['b1', 'b2'].filter(function (b) { return !en.rec(d + '|' + b); }).map(function (b) { var t = en.by[d][b]; return '<li class="sx-row"><time>' + C.dm(d) + '</time><div class="sx-bd">' + tag(t.s) + '<b>' + esc(t.t) + '</b><div class="sx-acts"><button type="button" class="hb sm pri" data-sx="cu" data-k="' + d + '|' + b + '" data-v="D">Done</button><button type="button" class="hb sm" data-sx="cu" data-k="' + d + '|' + b + '" data-v="M">Not done</button></div></div></li>'; }).join(''); }).join('') + '</ul></section>';
+    if (cu.length && td <= '2027-01-17') h += '<section class="hcard sx-ask"><div class="hh"><div><small>Before you started</small><h2>STEP targets of 30 Dec to 1 Jan</h2></div></div><p class="hmut">STEP began on 30 December. Tell me what is already done. Done topics go to your Recall list. Anything not done goes to Sunday as a short 75-minute catch-up and does not cost a life.</p><ul class="sx-list">' + cu.map(function (d) { return ['b1', 'b2'].filter(function (b) { return !en.rec(d + '|' + b); }).map(function (b) { var t = en.by[d][b]; return '<li class="sx-row"><time>' + C.dm(d) + '</time><div class="sx-bd">' + tag(t.s) + '<b>' + esc(t.t) + '</b><div class="sx-acts"><button type="button" class="hb sm pri" data-sx="cu" data-k="' + d + '|' + b + '" data-v="D">Done</button><button type="button" class="hb sm" data-sx="cu" data-k="' + d + '|' + b + '" data-v="M">Not done</button></div></div></li>'; }).join(''); }).join('') + '</ul></section>';
     if (x && td >= P.start) {
       var tot = sl.filter(function (z) { return C.COUNT[z.id]; }), dn = tot.filter(function (z) { var q = en.rec(z.key); return q && q.st === 'D'; }).length, ne = P.dates.filter(function (d) { return d.x && d.d >= td; })[0], rn = C.diff(td, P.start);
       h += '<div class="sx-tiles"><div><small>Blocks today</small><b>' + dn + ' / ' + tot.length + '</b><i class="sx-bar"><u style="width:' + (tot.length ? 100 * dn / tot.length : 0) + '%"></u></i></div><div><small>Lives this week</small><b>' + hearts(s.lives) + '</b><span>' + (s.miss ? s.miss + ' missed' : 'none used') + '</span></div><div><small>' + (ne ? esc(ne.t.replace(' Screening Test', '').replace(' 2027', '')) : 'Prelims') + '</small><b>' + (ne ? C.diff(ne.d, td) : 0) + '</b><span>days left</span></div><div><small>Studied today</small><b>' + hrs(en.dayMin(td)) + '</b><span>goal ' + (td > P.leave && x.kind !== 'sun' ? '5.5 h on office days' : '7 to 8 h self-study and lectures') + '</span></div></div>';
@@ -159,7 +168,7 @@
         h += fld('sub', 'What I did (goes to your sheet)', sub, { a: 2 });
         if (cls && !(en.by[p[0]].bl) && (!life || c0 || !(o.items || []).length)) h += '<div class="sx-two"><label class="sx-f"><span>Backlog subject</span><select class="hsel" data-f="k">' + bks.map(function (b) { return '<option' + (b === (r.k || c0 || bks[0]) ? ' selected' : '') + '>' + b + '</option>'; }).join('') + '</select></label><div class="sx-f"><span>Classes finished</span>' + seg('n', r.n != null ? r.n : v === 'P' ? 0 : 1, [[0, '0'], [1, '1'], [2, '2'], [3, '3']]) + '</div></div>';
         if (p[1] !== 'rc') h += fld('rel', 'Relaxing after it (optional)', r.rel, { x: 'placeholder="e.g. 30 Min"' });
-        if (/^(b1|b2|bl|so)$/.test(p[1]) && !r.st && window.ssAddRecall) h += '<label class="sx-chk"><input type="checkbox" data-f="rc" checked> Add to my recall schedule</label>';
+        if (/^(b1|b2|bl|so|l1|l2)$/.test(p[1]) && window.ssRecall) h += '<label class="sx-chk"><input type="checkbox" data-f="rc"' + ((v === 'D' ? !r.nr : r.rc) ? ' checked' : '') + '> ' + (v === 'D' ? 'Remind me to recall this topic from tomorrow' : 'Remind me to recall the part I finished') + '</label>';
       }
     }
     if (v !== 'D' && core) h += '<div class="sx-f"><span>' + (v === 'M' ? 'Why was it missed?' : 'What cut it short?') + ' Pick all that apply.</span>' + chips('rs', r.rs || [], C.REASONS.map(function (z) { return z[0]; })) + '</div>' + fld('nt', 'Note (optional)', r.nt) + '<p class="hmut">' + (p[0] >= '2027-02-28' ? 'The leave plan ends this Sunday.' : 'It moves to Sunday, not to tomorrow. Carry on with the next block.') + '</p>';
@@ -185,9 +194,10 @@
       r.it.forEach(function (k) { if (S.b[k]) { S.b[k].rec = p[0]; S.b[k].u = Date.now(); marks.push('d:' + k.split('|')[0]); } });
       r.so = r.it.filter(function (k) { return /\|so$/.test(k); }).length;
     }
-    var rc = f.rc; close();
+    if (v === 'D' && f.rc === false) r.nr = 1; if (v === 'P' && f.rc) r.rc = 1;
+    close();
     save('b', key, r, marks);
-    if (rc && v !== 'M' && window.ssAddRecall) { var sj = { 'Modern History': 'Modern India' }[pj.s] || pj.s; try { window.ssAddRecall(sj, (r.sub || '').slice(0, 110), 'H', 'st-' + key, p[0]); } catch (e) {} }
+    var rt = rcOf(key); if (rt && rt.nx && v !== 'M') toast('Added to Recall. First recall: ' + C.dm(rt.nx) + '.');
     var aft = en.week(w).miss; if (v === 'M' && aft > 2 && aft > before) alarm(w);
   }
   function alarm(w) {
@@ -212,21 +222,28 @@
 
   /* ---------- sync ---------- */
   function okUrl(u) { return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(u); }
-  function sync(all) {
+  function sync(all, again) {
     var u = get(LU); if (!u || syncing || !P) return Promise.resolve(); if (!navigator.onLine) { msg = 'Offline. It will sync when you are back online.'; return Promise.resolve(); }
     var d = {}; try { d = JSON.parse(get(LD) || '{}'); } catch (e) {} var ks = Object.keys(d), days = {}, wks = {}, mos = {};
     ks.forEach(function (k) { var a = k.split(':'); if (a[0] === 'd' || a[0] === 'j') { days[a[1]] = 1; mos[a[1].slice(0, 7)] = 1; } if (a[0] === 'w' || a[0] === 'wk') wks[a[1]] = 1; if (a[0] === 'mo') mos[a[1]] = 1; });
     if (all === 'all') { Object.keys(S.b).forEach(function (k) { days[k.split('|')[0]] = 1; }); Object.keys(S.j).forEach(function (k) { days[k] = 1; }); Object.keys(S.wk).forEach(function (k) { wks[k] = 1; }); Object.keys(S.mo).forEach(function (k) { mos[k] = 1; }); }
     Object.keys(days).forEach(function (k) { wks[C.weekNo(k)] = 1; });
-    var dd = Object.keys(days).filter(function (k) { return k >= P.start && en.by[k]; }).sort(), nd = C.sunOf(en.today()), pj = en.project(), body = { app: 'step', state: S, acc: [], journal: [], log: [], weeks: [], months: [], subjects: [], backlogs: [] };
-    dd.forEach(function (k) { body.acc.push(en.accRow(k)); body.journal.push(en.journalRow(k)); body.log = body.log.concat(en.logRows(k)); });
-    Object.keys(wks).forEach(function (w) { if (+w >= 1 && +w <= 21) body.weeks.push(en.weekRow(+w)); }); Object.keys(mos).forEach(function (m) { if (MSUB[m]) body.months.push(en.monthRow(m)); });
-    if (ks.length || all === 'all') { body.subjects = SUBJ.map(function (s) { var z = S.sb[s[0]] || {}; return [s[0], s[1], z.o ? 'Yes' : '', z.p ? 'Yes' : '']; }); body.backlogs = en.backlogRows(); if (pj.b[nd + '|l1']) body.sunday = { date: nd, l1: pj.b[nd + '|l1'].t, l2: pj.b[nd + '|l2'].t }; }
+    var R = window.ssRecall, tp = R ? R.all() : {}, rc = {}, st = {}, pj = en.project(), body = { app: 'step', v: 2 };
+    Object.keys(S).forEach(function (k) { st[k] = S[k]; }); Object.keys(tp).forEach(function (k) { var o = JSON.parse(JSON.stringify(tp[k])); o.u = o.t || 1; rc[k] = o; }); st.rc = rc; body.state = st;
+    if (ks.length || all === 'all') {
+      var nd = C.sunOf(en.today()), q; body.acc = Object.keys(days).filter(function (k) { return k >= P.start && en.by[k]; }).sort().map(function (k) { return en.accRow(k); });
+      q = {}; Object.keys(S.j).concat(Object.keys(S.b).map(function (k) { return k.split('|')[0]; })).forEach(function (k) { if (k >= P.start && en.by[k] && (S.j[k] || Object.keys(S.b).some(function (z) { return z.indexOf(k) === 0 && S.b[z].st; }))) q[k] = 1; });
+      var wk21 = []; for (var i = 1; i <= 21; i++) wk21.push(i);
+      body.full = { tracker: en.trackerRows(), log: en.allLog(), journal: Object.keys(q).sort().map(function (k) { return en.journalRow(k); }), weeks: wk21.map(function (w) { return en.weekRow(w); }), months: Object.keys(MSUB).map(function (m) { return en.monthRow(m); }),
+        subjects: SUBJ.map(function (s) { var z = S.sb[s[0]] || {}; return [s[0], s[1], z.o ? 'Yes' : '', z.p ? 'Yes' : ''].concat(en.subjectStats(s[0])); }), backlogs: en.backlogRows(), recall: en.recallRows(tp), reasons: (function () { var o = en.reasons(); return Object.keys(o).sort(function (x, y) { return o[y] - o[x]; }).map(function (k) { return [k, o[k]]; }); })(), stats: en.weekStats() };
+      if (pj.b[nd + '|l1']) body.sunday = { date: nd, l1: pj.b[nd + '|l1'].t, l2: pj.b[nd + '|l2'].t };
+      var rd = en.recallDays(tp, 7), rs = JSON.stringify(rd); if (rs !== get('step:rd')) body.recallDays = rd;
+    }
     syncing = true; msg = 'Updating Google Sheets…'; line();
     return fetch(u, { method: 'POST', body: JSON.stringify(body), redirect: 'follow' }).then(function (r) { return r.json(); }).then(function (o) {
       if (!o.ok) throw new Error(o.error || 'The script refused the request');
-      var ch = false; Object.keys(o.state || {}).forEach(function (s) { var a = o.state[s]; if (!a || typeof a !== 'object') return; S[s] = S[s] || {}; Object.keys(a).forEach(function (k) { if (a[k] && (!S[s][k] || (a[k].u || 0) > (S[s][k].u || 0))) { S[s][k] = a[k]; ch = true; } }); });
-      put(LS, JSON.stringify(S)); var n = {}; try { n = JSON.parse(get(LD) || '{}'); } catch (e) {} ks.forEach(function (k) { if (d[k]) delete n[k]; }); put(LD, JSON.stringify(n)); put(LT, String(Date.now())); msg = ''; eng(); syncing = false; if (ch && !sh && !typing()) render(); else line();
+      var ch = false; Object.keys(o.state || {}).forEach(function (s) { var a = o.state[s]; if (!a || typeof a !== 'object') return; if (s === 'rc') { if (R && R.merge(a)) ch = true; return; } S[s] = S[s] || {}; Object.keys(a).forEach(function (k) { if (a[k] && (!S[s][k] || (a[k].u || 0) > (S[s][k].u || 0))) { S[s][k] = a[k]; ch = true; } }); });
+      put(LS, JSON.stringify(S)); var n = {}; try { n = JSON.parse(get(LD) || '{}'); } catch (e) {} ks.forEach(function (k) { if (d[k]) delete n[k]; }); put(LD, JSON.stringify(n)); put(LT, String(Date.now())); if (body.recallDays) put('step:rd', rs); msg = ''; eng(); if (autoRecall()) ch = true; syncing = false; if (ch && !again) { clearTimeout(syncT); syncT = setTimeout(function () { sync('all', true); }, 400); } if (ch && !sh && !typing()) render(); else line();
     }).catch(function (e) { syncing = false; msg = 'Sheets not updated yet (' + (e && e.message || 'no answer') + '). Your entries are safe here and will be sent again.'; line(); });
   }
   function line() { var e = doc.getElementById('sx-sm'); if (e) e.textContent = msg || syncLine(); }
@@ -237,7 +254,7 @@
   doc.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('[data-sx]'); if (!b) { if (sh && ev.target === sh && !sh.querySelector('[role=alertdialog]')) close(); return; } var a = b.dataset.sx, v = b.dataset.v, k = b.dataset.k;
     if (a === 'ans') openSheet(k, v);
-    else if (a === 'cu') { var x = en.by[k.split('|')[0]][k.split('|')[1]]; save('b', k, v === 'D' ? { st: 'D', f: '', t: '', sub: x.s + ' - ' + x.t } : { st: 'M' }, 'cu'); }
+    else if (a === 'cu') { var x = en.by[k.split('|')[0]][k.split('|')[1]]; save('b', k, v === 'D' ? { st: 'D', f: '', t: '', sub: x.s + ' - ' + x.t } : { st: 'M' }, ['cu', 'd:' + k.split('|')[0]]); var ct = rcOf(k); if (v === 'D' && ct) toast('Added to Recall. First recall: ' + C.dm(ct.nx) + '.'); }
     else if (a === 'seg') { var g = b.parentNode; g.querySelectorAll('button').forEach(function (z) { z.setAttribute('aria-pressed', String(z === b)); }); if (g.dataset.seg === 'st') openSheet(sh.dataset.key, v); }
     else if (a === 'chip') b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
     else if (a === 'close') close(); else if (a === 'asave') saveAnswer();
@@ -271,11 +288,11 @@
   function hookConnect() { var m = /^#connect=([\w-]{20,})$/.exec(location.hash); if (!m) return; pre = 'https://script.google.com/macros/s/' + m[1] + '/exec'; msg = 'Check that this link came from your own other device, then tap Connect.'; history.replaceState(null, '', location.pathname + '#plan'); view = 'sync'; }
   load(); hookConnect(); if (!get('ss:exam')) put('ss:exam', '2027-05-23');
   fetch('step-plan.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (p) {
-    P = p; eng(); doc.body.classList.add('sx-on'); if (view === 'sync') { window.ssTab && window.ssTab('plan'); window.dispatchEvent(new Event('hashchange')); } render(); sync();
+    P = p; eng(); autoRecall(); if (get(LU) && get('step:v') !== '52') { dirty('all'); put('step:v', '52'); } doc.body.classList.add('sx-on'); if (view === 'sync') { window.ssTab && window.ssTab('plan'); window.dispatchEvent(new Event('hashchange')); } render(); sync();
     var last = en.today() + en.clock(); setInterval(function () { if (sh || doc.hidden) return; eng(); var n = en.today() + en.clock(); if (n !== last) { last = n; today(); badge(); } }, 30000);
   }).catch(function () { host.innerHTML = '<section class="hcard"><p class="hmut">The plan could not load. Check your connection and reopen the app.</p></section>'; });
   doc.addEventListener('visibilitychange', function () { if (!doc.hidden && P) { load(); render(); sync(); } });
   window.addEventListener('online', function () { sync(); });
   window.addEventListener('storage', function (e) { if (e.key === LS && P) { load(); render(); } });
-  window.ssStep = { state: function () { return S; }, engine: function () { return en; }, reload: function () { load(); render(); }, sync: sync };
+  window.ssStep = { rc: function () { if (!P) return; dirty('rc'); clearTimeout(syncT); syncT = setTimeout(sync, 1500); render(); }, state: function () { return S; }, engine: function () { return en; }, reload: function () { load(); render(); }, sync: sync };
 })();

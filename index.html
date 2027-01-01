@@ -877,7 +877,7 @@ function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 
 var INT=[1,3,7,14,30,60];
-var SUBJ=['Modern India','Polity','Geography','Economy','GS2','GS3','Sociology','Current Affairs','Other'];
+var SUBJ=['Modern India','Polity','Geography','Economy','GS2','GS3','Sociology','Science & Tech','Environment','Ancient & Medieval','Mapping','CSAT','Indian Society','Ethics','Current Affairs','Other'];
 var DEF=[['wake','Up by 3:50'],['work','Workout'],['rec','Recall session'],['asg','Assignment or PYQs'],['chk','Night check-in']];
 /* habits that follow the calendar: done when every block of that kind on the day is marked done */
 var AUTO=[['a_A','A','Block A: core self-study'],['a_CA','CA','Current affairs'],['a_APT','APT','Aptitude'],['a_B4','B4','B4 core and PYQs'],['a_LIVE','LIVE','Live classes'],['a_EVE','EVE','Backlog and Sociology classes'],['a_TST','TST','Sunday tests and revision']];
@@ -926,7 +926,7 @@ function merge(a,b){
 
 /* ---------- save and sync ---------- */
 var saveT=null,syncT=null,busy=false,syncState='';
-function save(){lsSet(KEY,JSON.stringify(H));renderAll();clearTimeout(syncT);syncT=setTimeout(sync,3000)}
+function save(){lsSet(KEY,JSON.stringify(H));renderAll();if(window.ssStep&&window.ssStep.rc)window.ssStep.rc();clearTimeout(syncT);syncT=setTimeout(sync,3000)}
 var refP=null;
 function getRef(){
   if(refP)return refP;
@@ -1412,13 +1412,15 @@ function renderNudge(){
   else{cls+=' calm';h='<span>Recalls done and today is logged. Good work.</span>'}
   el.className=cls;el.innerHTML=h;el.hidden=false;
 }
+var RNB={'Modern India':'home.html',Polity:'pol-home.html',Geography:'geo-home.html',Economy:'eco-home.html',Sociology:'soc-home.html',GS3:'gs3-home.html',GS2:'gov-home.html',Ethics:'gs4-home.html','Indian Society':'gs1soc-home.html','Current Affairs':'ca-home.html'};
 function renderDue(){
   var l=dueList(),td=TODAY(),box=$('h-duel'),h='';
   $('h-duet').textContent=l.length?(l.length+' to recall'):'Nothing due';
+  if(l.length)h='<p class="hmut">Say or write 3 points from memory first. Then check your notes and mark it honestly.</p>';
   l.forEach(function(t){
     var late=diff(td,t.nx);
     h+='<div class="hit'+(late>0?' over':'')+'"><div><span class="pill '+t.p+'">'+t.p+'</span> <b>'+esc(t.n)+'</b></div><div class="sub2">'+esc(t.s)+' · '+stageLbl(t)+(late>0?' · '+late+' day'+(late>1?'s':'')+' overdue':'')+'</div>'+
-    '<div class="hrow"><button class="hb pri sm" type="button" data-act="ok" data-id="'+t.id+'">I recalled it</button><button class="hb warn sm" type="button" data-act="shaky" data-id="'+t.id+'">Shaky, repeat tomorrow</button>'+
+    '<div class="hrow"><button class="hb pri sm" type="button" data-act="ok" data-id="'+t.id+'">I recalled it</button><button class="hb warn sm" type="button" data-act="shaky" data-id="'+t.id+'">Shaky, repeat tomorrow</button>'+(RNB[t.s]?'<a class="hb sm" href="'+RNB[t.s]+'">Check my notes</a>':'')+
     (HAS_SAMPLE?'<button class="hb sm" type="button" data-act="quiz" data-id="'+t.id+'">Quiz me</button><button class="hb sm" type="button" data-act="cards" data-id="'+t.id+'">Flashcards</button>':'')+'</div></div>';
   });
   if(!l.length){
@@ -1637,6 +1639,12 @@ function applyTab(){var t=curTab();document.querySelectorAll('.dview').forEach(f
   document.querySelectorAll('#dnav button').forEach(function(b){b.setAttribute('aria-current',b.dataset.tab===t?'true':'false')});
   window.scrollTo({top:0,behavior:'instant'})}
 function showTab(t){if(curTab()===t){applyTab();return}location.hash=t}
+window.ssRecall={all:function(){return H.topics},
+ ensure:function(id,o){var t=H.topics[id];if(SUBJ.indexOf(o.s)<0)o.s=subjOf(o.n);if(t&&!t.del){if((t.n!==o.n||t.s!==o.s)&&o.u>t.t){t.n=o.n;t.s=o.s;t.t=o.u;return true}return false}if(t&&t.t>=o.u)return false;
+  var dt=new Date(o.u),ud=dt.getFullYear()+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+dt.getDate()).slice(-2),nx=addDays(o.c,1);H.topics[id]={id:id,s:o.s,n:o.n,p:o.p||'H',c:o.c,r:[],st:0,nx:o.u>1e12&&ud>nx?ud:nx,t:o.u};return true},
+ drop:function(id,u){var t=H.topics[id];if(!t||t.del||(t.r||[]).length||u<=t.t)return false;t.del=1;t.t=u;return true},
+ merge:function(a){var ch=false;Object.keys(a).forEach(function(k){var x=a[k],y=H.topics[k];if(x&&x.n&&(!y||(x.u||0)>(y.t||0))){x.t=x.u;delete x.u;H.topics[k]=x;ch=true}});if(ch)window.ssRecall.commit();return ch},
+ commit:function(){lsSet(KEY,JSON.stringify(H));renderAll()}};
 window.ssTab=showTab;window.ssAddRecall=function(s,n,p,id,d){if(SUBJ.indexOf(s)<0)s=SUBJ.indexOf('Other')>=0?'Other':SUBJ[SUBJ.length-1];addTopic(s,n,p||'M',id,d);save();renderAll()};
 window.addEventListener('hashchange',applyTab);
 document.addEventListener('click',function(ev){
