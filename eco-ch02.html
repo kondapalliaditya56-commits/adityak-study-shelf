@@ -485,7 +485,7 @@ var API={
 window.NBS=API;
 function applyPrefs(){
   var p=S.prefs;
-  var th=p.theme==='sepia'?'light':p.theme;
+  var th=p.theme;
   if(th==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',th);
   root.style.setProperty('--zoom',p.fs);root.style.setProperty('--lh',p.lh);root.style.setProperty('--pw',p.w+'px');
   root.setAttribute('data-font',p.font);
@@ -502,7 +502,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){flus
 addEventListener('pagehide',flush);
 setTimeout(sync,800);
 })();
-(function(){var b=document.getElementById('themebtn');if(!b)return;var o=['auto','light','dark'];b.addEventListener('click',function(){var t=NBS.get().prefs.theme,i=(o.indexOf(t)+1)%o.length;NBS.setPref('theme',o[i]);b.textContent='Theme: '+o[i]})})();
+(function(){var b=document.getElementById('themebtn');if(!b)return;var o=['auto','light','sepia','dark'];b.addEventListener('click',function(){var t=NBS.get().prefs.theme,i=(o.indexOf(t)+1)%o.length;NBS.setPref('theme',o[i]);b.textContent='Theme: '+o[i]})})();
 (function(){
 var D=JSON.parse(document.getElementById('data').textContent);
 // map/outline toggle
@@ -586,7 +586,7 @@ function drawPrefs(){
     grp('lh','Spacing',[[1.45,'Tight'],[1.65,'Normal'],[1.85,'Roomy']])+
     grp('w','Width',[[640,'Narrow'],[780,'Medium'],[980,'Wide']])+
     grp('font','Font',[['serif','Serif'],['sans','Sans']])+
-    grp('theme','Theme',[['auto','Auto'],['light','Light'],['dark','Dark']])+
+    grp('theme','Theme',[['auto','Auto'],['light','Light'],['sepia','Sepia'],['dark','Dark']])+
     '<div class="srow"><label>Extras</label><div class="grp"><button type="button" id="pfocus" aria-pressed="'+body.classList.contains('focus')+'">Focus mode</button>'+('wakeLock' in navigator?'<button type="button" id="pwake" aria-pressed="'+!!wl+'">Keep screen on</button>':'')+'</div></div>';
 }
 var wl=null;
