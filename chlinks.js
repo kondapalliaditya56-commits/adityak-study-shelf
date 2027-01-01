@@ -5,10 +5,10 @@
   var f = (location.pathname.split('/').pop() || '').replace(/\.html$/, ''), m = f.match(/^(.*?)ch\d+$/); if (!m || window.__cx) return; window.__cx = 1;
   var main = document.querySelector('main.page') || document.querySelector('main'); if (!main) return;
   var BK = { p: ['Prelims', 'pyq-prelims.html'], m: ['Mains', 'pyq-mains.html'], s: ['Sociology', 'pyq-sociology.html'] };
-  var MN = { '05': 'May', '06': 'June', '07': 'July', '08': 'August', '09': 'September', '10': 'October', '11': 'November' };
+  var mlab = function (m) { return 'January February March April May June July August September October November December'.split(' ')[+m.slice(-2) - 1] + ' ' + (m.length > 2 ? '20' + m.slice(0, 2) : '2026'); };
   var E = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt() + ';'; }); };
   var pq = function (r) { return '<a href="' + BK[r[0]][1] + '#q-' + E(r[1]) + '" target="_blank" rel="noopener"><span>' + BK[r[0]][0] + (r[2] ? ' ' + r[2] : '') + (r[3] ? ', ' + E(r[3]) : '') + '</span><b>' + E(r[4]) + '</b>' + E(r[5]) + '</a>'; };
-  var cn = function (c) { return '<a href="ca-notes.html#n-' + E(c[0]) + '" target="_blank" rel="noopener"><span>' + MN[c[2]] + ' 2026</span><b>' + E(c[1]) + '</b></a>'; };
+  var cn = function (c) { return '<a href="ca-notes.html#n-' + E(c[0]) + '" target="_blank" rel="noopener"><span>' + mlab(c[2]) + '</span><b>' + E(c[1]) + '</b></a>'; };
   var n = function (k, w) { return k + ' ' + w + (k === 1 ? '' : 's'); };
   var say = function (a, b) { return (a ? n(a, 'PYQ') : '') + (a && b ? ' and ' : '') + (b ? n(b, 'current affairs note') : ''); };
   fetch('pyqdata/ch/' + (m[1].replace(/-$/, '') || 'mi') + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (D) {
