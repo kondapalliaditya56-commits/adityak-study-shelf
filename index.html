@@ -461,7 +461,7 @@ details.hshelf summary{cursor:pointer;font:700 16px var(--sans);min-height:44px;
 </div>
 <div class="hcard" id="h-fhist"></div>
 </div>
-<div class="fine"><p id="sync"></p><p><b>Reading tips.</b> Open a chapter and tap <b>Aa</b> for text size, width, sepia or dark theme, focus mode and keep-screen-on. Sections tick as read when you scroll past them, or tap <b>Mark read</b>. The bar at the bottom jumps between sections. Once installed, everything works offline.</p><p class="acts"><button id="bk" type="button">Backup progress</button><label class="btn" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);cursor:pointer;font:600 14px var(--sans)">Restore<input id="rs" type="file" accept=".json" hidden></label><button class="btn" id="reset" type="button">Reset progress</button></p><p id="upd" class="fine" hidden></p></div>
+<div class="fine"><p id="sync"></p><p><b>Reading tips.</b> Open a chapter and tap <b>Aa</b> for text size, width, light or dark theme, focus mode and keep-screen-on. Sections tick as read when you scroll past them, or tap <b>Mark read</b>. The bar at the bottom jumps between sections. Once installed, everything works offline.</p><p class="acts"><button id="bk" type="button">Backup progress</button><label class="btn" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);cursor:pointer;font:600 14px var(--sans)">Restore<input id="rs" type="file" accept=".json" hidden></label><button class="btn" id="reset" type="button">Reset progress</button></p><p id="upd" class="fine" hidden></p></div>
 </div>
 </section>
 </div>
@@ -573,7 +573,7 @@ var API={
 window.NBS=API;
 function applyPrefs(){
   var p=S.prefs;
-  var th=p.theme;
+  var th=p.theme==='sepia'?'light':p.theme;
   if(th==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',th);
   root.style.setProperty('--zoom',p.fs);root.style.setProperty('--lh',p.lh);root.style.setProperty('--pw',p.w+'px');
   root.setAttribute('data-font',p.font);
@@ -590,7 +590,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){flus
 addEventListener('pagehide',flush);
 setTimeout(sync,800);
 })();
-(function(){var b=document.getElementById('themebtn');if(!b)return;var o=['auto','light','sepia','dark'];b.addEventListener('click',function(){var t=NBS.get().prefs.theme,i=(o.indexOf(t)+1)%o.length;NBS.setPref('theme',o[i]);b.textContent='Theme: '+o[i]})})();
+(function(){var b=document.getElementById('themebtn');if(!b)return;var o=['auto','light','dark'];b.addEventListener('click',function(){var t=NBS.get().prefs.theme,i=(o.indexOf(t)+1)%o.length;NBS.setPref('theme',o[i]);b.textContent='Theme: '+o[i]})})();
 
 (function(){
 var LIBS=JSON.parse(document.getElementById('libdata').textContent),S=NBS;

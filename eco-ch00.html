@@ -264,7 +264,7 @@ a.pyqlink{display:inline-block;font:600 12.5px var(--sans);margin:-4px 0 10px;pa
 <aside class="callout alert"><span class="tag">Read this about the PYQ source</span><p><strong>These are coaching compilations, not the raw UPSC papers.</strong> upsc.gov.in could not be opened from my workspace, so I could not check each question against the official paper. Questions, years and answer keys are exactly as printed in your sheets.</p><p><strong>Rule for the exam hall:</strong> if a key here disagrees with your own reasoning or with the official key, trust the official key and tell me, and I will correct the note.</p><p>Five Prelims questions have no year printed in the sheet; they show "year not stated". A few questions in the Prelims sheet are really Polity, History or Geography (for example Money Bill and chronology items). They sit in the PYQ bank under the last group.</p><p>Mains keyword chips: a <strong>solid</strong> chip appears in that chapter’s notes; an <strong>outline</strong> chip is taken from the question wording. In the PYQ bank only question-wording chips are shown, because there is no handout text to check against.</p></aside>
 <h2 id="7-tools-inside-the-notebook">7 · Tools inside the notebook<a class="anchor" href="#7-tools-inside-the-notebook" aria-label="Link to this section">#</a></h2>
 <ul class='lst'>
-<li><strong>Aa:</strong> text size, width, sepia or dark theme, focus mode, keep-screen-on.</li>
+<li><strong>Aa:</strong> text size, width, light or dark theme, focus mode, keep-screen-on.</li>
 <li><strong>Search</strong> and <strong>Timeline</strong> in the top bar.</li>
 <li><strong>Done</strong> box per chapter; read marks per section; a resume prompt when you return.</li>
 <li>Offline reading: an Artifact cannot be installed for offline use. Ask for the PDF edition if you need offline or A4 print.</li>
@@ -358,7 +358,7 @@ var API={
 window.NBS=API;
 function applyPrefs(){
   var p=S.prefs;
-  var th=p.theme;
+  var th=p.theme==='sepia'?'light':p.theme;
   if(th==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',th);
   root.style.setProperty('--zoom',p.fs);root.style.setProperty('--lh',p.lh);root.style.setProperty('--pw',p.w+'px');
   root.setAttribute('data-font',p.font);
@@ -375,7 +375,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){flus
 addEventListener('pagehide',flush);
 setTimeout(sync,800);
 })();
-(function(){var b=document.getElementById('themebtn');if(!b)return;var o=['auto','light','sepia','dark'];b.addEventListener('click',function(){var t=NBS.get().prefs.theme,i=(o.indexOf(t)+1)%o.length;NBS.setPref('theme',o[i]);b.textContent='Theme: '+o[i]})})();
+(function(){var b=document.getElementById('themebtn');if(!b)return;var o=['auto','light','dark'];b.addEventListener('click',function(){var t=NBS.get().prefs.theme,i=(o.indexOf(t)+1)%o.length;NBS.setPref('theme',o[i]);b.textContent='Theme: '+o[i]})})();
 (function(){
 var D=JSON.parse(document.getElementById('data').textContent);
 // map/outline toggle
@@ -459,7 +459,7 @@ function drawPrefs(){
     grp('lh','Spacing',[[1.45,'Tight'],[1.65,'Normal'],[1.85,'Roomy']])+
     grp('w','Width',[[640,'Narrow'],[780,'Medium'],[980,'Wide']])+
     grp('font','Font',[['serif','Serif'],['sans','Sans']])+
-    grp('theme','Theme',[['auto','Auto'],['light','Light'],['sepia','Sepia'],['dark','Dark']])+
+    grp('theme','Theme',[['auto','Auto'],['light','Light'],['dark','Dark']])+
     '<div class="srow"><label>Extras</label><div class="grp"><button type="button" id="pfocus" aria-pressed="'+body.classList.contains('focus')+'">Focus mode</button>'+('wakeLock' in navigator?'<button type="button" id="pwake" aria-pressed="'+!!wl+'">Keep screen on</button>':'')+'</div></div>';
 }
 var wl=null;

@@ -321,7 +321,7 @@ var API={
 window.NBS=API;
 function applyPrefs(){
   var p=S.prefs;
-  var th=p.theme;
+  var th=p.theme==='sepia'?'light':p.theme;
   if(th==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',th);
   root.style.setProperty('--zoom',p.fs);root.style.setProperty('--lh',p.lh);root.style.setProperty('--pw',p.w+'px');
   root.setAttribute('data-font',p.font);
@@ -338,7 +338,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){flus
 addEventListener('pagehide',flush);
 setTimeout(sync,800);
 })();
-(function(){var b=document.getElementById('themebtn');if(!b)return;var o=['auto','light','sepia','dark'];b.addEventListener('click',function(){var t=NBS.get().prefs.theme,i=(o.indexOf(t)+1)%o.length;NBS.setPref('theme',o[i]);b.textContent='Theme: '+o[i]})})();
+(function(){var b=document.getElementById('themebtn');if(!b)return;var o=['auto','light','dark'];b.addEventListener('click',function(){var t=NBS.get().prefs.theme,i=(o.indexOf(t)+1)%o.length;NBS.setPref('theme',o[i]);b.textContent='Theme: '+o[i]})})();
 
 (function(){
 var sc=document.getElementById('bsc'),r=0,a=0;
