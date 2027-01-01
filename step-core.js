@@ -31,10 +31,10 @@
   /* the study day ends at 2 am, so a 12:10 am entry still belongs to the day before */
   E.today = function () { return K(new Date(this.now.getTime() - 2 * 36e5)); };
   E.clock = function () { var n = new Date(this.now.getTime()), m = n.getHours() * 60 + n.getMinutes(); return m < 120 ? m + 1440 : m; };
-  E.slots = function (k) { var x = this.by[k]; if (!x) return []; return this.P.slots[x.kind].map(function (s) { return { id: s[0], f: s[1], t: s[2], n: s[3], key: k + '|' + s[0], d: k }; }); };
+  E.slots = function (k) { var x = this.by[k]; if (!x) return []; return this.P.slots[x.sk || x.kind].map(function (s) { return { id: s[0], f: s[1], t: s[2], n: s[3], key: k + '|' + s[0], d: k }; }); };
   E.rec = function (key) { var r = this.S.b[key]; return r && r.st ? r : null; };
   E.total = function (s) { var v = this.S.bk[s], p = s === 'Sociology' ? this.P.soc : (this.P.backlog.filter(function (b) { return b.s === s; })[0] || {}).n; return v && v.n != null ? v.n : p; };
-  E.doneN = function (s) { var n = 0, b = this.S.b; for (var k in b) { var r = b[k]; if (!r || !r.st || r.st === 'M') continue; if (s === 'Sociology') { if (/\|so$/.test(k) ? r.st === 'D' : r.so) n += /\|so$/.test(k) ? (r.n || 1) : r.so; } else if (r.k === s) n += r.n || 0; } return n; };
+  E.doneN = function (s) { var n = 0, b = this.S.b; for (var k in b) { var r = b[k]; if (!r || !r.st || r.st === 'M') continue; if (s === 'Sociology') { if (/\|so$/.test(k) ? r.st === 'D' : r.so) n += /\|so$/.test(k) ? (r.n || 1) : r.so; } else if (r.k === s) n += r.n || 0; } return Math.min(n, this.total(s)); };
   E.ended = function (sl) { var td = this.today(); if (sl.d < td) return true; if (sl.d > td) return false; var e = mins(sl.t); if (e === 0) e = 1440; return this.clock() >= e; };
   E.live = function (sl) { var e = mins(sl.t); if (e === 0 || e < mins(sl.f)) e = 1440; return sl.d === this.today() && this.clock() >= mins(sl.f) && this.clock() < e; };
   E.len = function (key) { var p = key.split('|'), s = this.slots(p[0]).filter(function (x) { return x.id === p[1]; })[0]; if (!s) return 120; var e = mins(s.t); if (e === 0) e = 1440; return e - mins(s.f); };
@@ -42,9 +42,9 @@
   /* what each block holds, with the backlog classes dealt out in priority order */
   E.project = function () {
     if (this._p) return this._p;
-    var t = this, P = this.P, q = [], soc = this.doneN('Sociology'), socT = this.total('Sociology'), out = {}, fin = {}, spare = 0, usedLives = 0, late = [];
+    var t = this, P = this.P, q = [], soc = this.doneN('Sociology'), socT = this.total('Sociology'), out = {}, fin = {}, spare = 0, usedLives = 0, late = [], past = [];
     P.backlog.forEach(function (b) { var d = t.doneN(b.s), n = t.total(b.s); for (var i = d + 1; i <= n; i++) q.push({ s: b.s, i: i, n: n }); if (d >= n) fin[b.s] = 'done'; });
-    function take(k) { var c = q.shift(); if (c) { fin[c.s] = k; } return c; }
+    function take(k) { var c = q.shift(); if (c) { fin[c.s] = k; if (k > P.leave) past.push(c); } return c; }
     function lab(c) { return c ? { s: c.s, t: c.s + ' class ' + c.i + ' of ' + c.n, c: c } : { s: 'Revision', t: 'Backlog is clear: revise the week\'s weak topics' }; }
     var miss = this.pending(), allotted = {};
     P.days.forEach(function (x) {
@@ -53,9 +53,9 @@
         var r = t.rec(sl.key), o = null;
         if (sl.id === 'b1' || sl.id === 'b2') { var ov = t.S.tp[sl.key]; o = { s: (ov && ov.s) || x[sl.id].s, t: (ov && ov.t) || x[sl.id].t, src: ov ? 'yours' : x.src }; }
         else if (sl.id === 'mq') o = { s: 'PYQs', t: x.mq };
-        else if (sl.id === 'so') { if (r && r.st === 'D') o = { s: 'Sociology', t: r.sub || 'Sociology class' }; else if (r) o = { s: 'Sociology', t: 'Sociology class' }; else { if (soc < socT) { soc++; fin.Sociology = x.d; o = { s: 'Sociology', t: 'Sociology class ' + soc + ' of ' + socT }; } else o = { s: 'Sociology', t: 'Sociology answer writing and revision' }; } }
+        else if (sl.id === 'so') { if (r && r.st === 'D') o = { s: 'Sociology', t: r.sub || 'Sociology class' }; else if (r) o = { s: 'Sociology', t: 'Sociology class' }; else { if (soc < socT) { soc++; fin.Sociology = x.d; o = { s: 'Sociology', t: 'Sociology class ' + soc + ' of ' + socT }; } else o = x.pm ? { s: x.pm.s, t: x.pm.t } : { s: 'Sociology', t: 'Sociology answer writing and revision' }; } }
         else if (sl.id === 'bl') { if (x.bl) o = { s: x.bl.test ? 'Test' : 'Revision', t: x.bl.r }; else if (r) o = { s: r.k || 'Backlog', t: r.sub || 'Backlog lecture' }; else o = lab(take(x.d)); }
-        else if (sl.id === 'ts') o = { s: 'Test', t: 'STEP test of week ' + x.w + ' + analysis' };
+        else if (sl.id === 'ts') o = { s: 'Test', t: x.ts || 'STEP test of week ' + x.w + ' + analysis' };
         else if (sl.id === 'ex') o = { s: 'Exam', t: x.ex + ', ' + x.et };
         else if (sl.id === 'l1' || sl.id === 'l2') {
           if (r) { o = { s: 'Life', t: r.sub || 'Life used', items: [] }; }
@@ -65,7 +65,7 @@
               if (m.id === 'bl' && !t.by[m.d].bl) { var z = take(x.d); m.lab = z ? z.s + ' class ' + z.i + ' of ' + z.n + ' (missed block of ' + dm(m.d) + ')' : m.t; m.k = z && z.s; }
               if (m.id === 'so' && soc < socT) { soc++; fin.Sociology = x.d; m.lab = 'Sociology class ' + soc + ' of ' + socT + ' (missed on ' + dm(m.d) + ')'; } } });
             if (items.length) { usedLives++; o = { s: 'Life', t: items.map(function (m) { return m.lab || m.t; }).join(' + '), items: items }; }
-            else { var c = x.d >= t.today() ? take(x.d) : null; if (x.d >= t.today() && !c) spare++; o = c ? { s: c.s, t: 'Nothing missed: ' + c.s + ' class ' + c.i + ' of ' + c.n, c: c, items: [] } : { s: 'Life', t: x.d < t.today() ? 'Not used' : 'Free. Rest, you earned it.', items: [] }; if (c) late.push(x.d); }
+            else { var c = x.d >= t.today() ? take(x.d) : null; if (x.d >= t.today() && !c && x.d <= P.leave) spare++; o = c ? { s: c.s, t: 'Nothing missed: ' + c.s + ' class ' + c.i + ' of ' + c.n, c: c, items: [] } : { s: 'Life', t: x.d < t.today() ? 'Not used' : 'Free. Rest, you earned it.', items: [] }; if (c) late.push(x.d); }
           }
         }
         else o = { s: '', t: sl.n };
@@ -73,8 +73,8 @@
       });
     });
     miss.forEach(function (m) { m.on = allotted[m.key] || null; });
-    if (fin.Sociology && soc < socT) fin.Sociology = add(P.end, socT - soc);
-    var base = 0; q.forEach(function (c) { fin[c.s] = null; base++; });
+    if (soc < socT) fin.Sociology = null; else if (!fin.Sociology) fin.Sociology = 'done';
+    q.forEach(function (c) { fin[c.s] = null; }); q = past.concat(q); var base = q.length;
     this._p = { b: out, fin: fin, over: base, overBy: q, spare: spare, livesUsed: usedLives, livesForBacklog: late.length, miss: miss };
     return this._p;
   };
@@ -134,7 +134,7 @@
   E.weekRow = function (w) { var d = weekDays(w), x = this.S.wk[w] || {}, s = this.week(w), pend = this.pending().filter(function (m) { return m.d <= d[6]; }).length; return ['Week ' + w, dm(w === 1 ? '2026-12-29' : d[0]) + ' to ' + dm(d[6]), dot(d[6]), x.sc || '', x.pc != null && x.pc !== '' ? +x.pc : '', (x.lm || []).join(', '), x.fx || '', x.wn || '', x.cr || '', s.days, x.ok || (pend ? 'Backlog' : 'On track'), s.miss]; };
   E.monthRow = function (m) { var x = this.S.mo[m] || {}, a = this.monthAuto(m); return [({ '2027-01': 'Dec and January', '2027-02': 'February', '2027-03': 'March', '2027-04': 'April', '2027-05': 'May' })[m] || m, x.g1 || '', x.g2 || '', x.g3 || '', x.hb || '', (x.sf || []).join(', '), a.days, a.tests, a.best === null ? '' : a.best, x.wa || '', x.ln || '', x.rt || '']; };
   E.monthAuto = function (m) { var t = this, n = 0, ts = 0, best = null; this.P.days.forEach(function (x) { if (x.d.slice(0, 7) === m && t.dayMin(x.d) > 0) n++; }); Object.keys(this.S.wk).forEach(function (w) { var x = t.S.wk[w], s = weekDays(+w)[6]; if (x && s.slice(0, 7) === m && x.pc != null && x.pc !== '') { ts++; best = best === null ? +x.pc : Math.max(best, +x.pc); } }); return { days: n, tests: ts, best: best }; };
-  E.backlogRows = function () { var t = this, p = this.project(); return this.P.backlog.map(function (b) { return b.s; }).concat(['Sociology']).map(function (s) { var n = t.total(s), d = t.doneN(s), f = p.fin[s]; return [s === 'Sociology' ? 'Sociology (daily)' : s, n, d, Math.max(0, n - d), f === 'done' ? 'Finished' : f ? dm(f) + ' ' + f.slice(0, 4) : 'After 28 Feb at this pace']; }); };
+  E.backlogRows = function () { var t = this, p = this.project(); return this.P.backlog.map(function (b) { return b.s; }).concat(['Sociology']).map(function (s) { var n = t.total(s), d = t.doneN(s), f = p.fin[s]; return [s === 'Sociology' ? 'Sociology (daily)' : s, n, d, Math.max(0, n - d), f === 'done' ? 'Finished' : f ? dm(f) + ' ' + f.slice(0, 4) : 'Not before Prelims at this pace']; }); };
 
   root.StepCore = { Engine: Engine, REASONS: REASONS, COUNT: COUNT, WD: WD, MN: MN, D: D, K: K, add: add, diff: diff, dow: dow, mins: mins, dm: dm, dot: dot, t12: t12, sunOf: sunOf, weekNo: weekNo, weekDays: weekDays, pad: pad, fresh: function () { return { v: 1, b: {}, j: {}, wk: {}, mo: {}, sb: {}, bk: {}, tp: {}, cf: {} }; } };
 })(typeof window !== 'undefined' ? window : module.exports);

@@ -50,5 +50,6 @@ STEP 2027 BOARD (step-core.js, step.js, step.css, step-plan.json)
 - Today tab shows the live block, unanswered blocks, lives, and the day's timetable. Plan tab: Week, Calendar, Backlogs, Journal, Passport, Progress, Sheets.
 - step-core.js is the engine (no DOM, runs in Node). step.js is the screen. Records: localStorage 'step:v1', sections b (blocks), j (journal), wk, mo, sb (subjects), bk (backlog totals), tp (topic edits); each entry has u = time in ms and the newest wins when devices merge.
 - Rules: blocks b1, b2, mq, bl, so and the Sunday test cost a life when missed; 2 lives a week; missed blocks go to Sunday Life 1 (150 min) and Life 2 (180 min); order Sociology, STEP subjects, test, backlog, MCQs; a third miss raises the warning.
+- From 1 March (office days): 6:30 wake, b1 7:00-9:00, evening 8:00-10:30 (so: Sociology till 81 are done, then the second STEP block; b2 in April and May) and mq 10:30-11:30. Sundays stay as in the leave. Times are in slots off/rev in tools/step_build.py.
 - Weekly update: put the official STEP topics in OFFICIAL in tools/step_build.py, add the week number to officialWeeks, run python3 tools/step_build.py, bump sw.js, push.
 - Google Sheets: the app posts to the owner's own Apps Script web app. The URL is pasted on each device and is never in this public repo. Do not put sheet IDs or the script here.

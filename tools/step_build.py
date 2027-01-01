@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds step-plan.json: the STEP 2027 day plan used by step.js (Plan tab), the calendar and the wall chart.
 Weekly update: when the official STEP sheet of a week arrives, put its topics in OFFICIAL and run again.
-b1 = 7:30-9:30, b2 = 10:30-1:00. Anything not in OFFICIAL is marked provisional (subject dates are official, topic order is ours)."""
+b1 = 7:30-9:30, b2 = 10:30-1:00. From 1 March (office days): b1 = 7:00-9:00, evening 8:00-11:30. Anything not in OFFICIAL is marked provisional (subject dates are official, topic order is ours)."""
 import json, datetime as dt, os
 D = lambda s: dt.date.fromisoformat(s)
 OFFICIAL = {  # date: (b1 subject, b1 topic, b2 subject, b2 topic)
@@ -151,15 +151,74 @@ ranges = [R('2026-12-29','2026-12-29','Orientation session'), R('2026-12-30','20
  R('2027-04-30','2027-05-01','Economy'), R('2027-05-03','2027-05-04','Geography'), R('2027-05-05','2027-05-06','Science & Tech'), R('2027-05-07','2027-05-08','Modern History'), R('2027-05-09','2027-05-10','Environment'),
  R('2027-05-11','2027-05-12','Ancient, Medieval, Art & Culture'), R('2027-05-13','2027-05-14','Mapping'), R('2027-05-15','2027-05-15','Polity'), R('2027-05-16','2027-05-16','Economy'), R('2027-05-17','2027-05-17','Geography'),
  R('2027-05-18','2027-05-18','Science & Tech'), R('2027-05-19','2027-05-19','Modern History'), R('2027-05-20','2027-05-20','Environment'), R('2027-05-21','2027-05-21','Ancient, Medieval, Art & Culture'), R('2027-05-22','2027-05-22','Mapping')]
-dates = [dict(d='2027-01-03', t='MMP: GS4 Practice Test 8'), dict(d='2027-01-10', t='MMP: GS4 full-length test (FLT 4)'), dict(d='2027-01-13', t='UPSC CSE 2027 notification due: apply'),
- dict(d='2027-01-21', t='MMP: full-length test GS2'), dict(d='2027-01-22', t='MMP: full-length tests GS3 and GS4'), dict(d='2027-01-23', t='MMP: full-length test Essay'), dict(d='2027-01-24', t='APPSC Group-I Screening Test', x=1),
+dates = [dict(d='2027-01-13', t='UPSC CSE 2027 notification due: apply'),
+ dict(d='2027-01-24', t='APPSC Group-I Screening Test', x=1),
  dict(d='2027-02-02', t='UPSC CSE 2027: last date to apply'), dict(d='2027-02-21', t='APPSC Group-II Screening Test', x=1), dict(d='2027-02-28', t='Last day of study leave'), dict(d='2027-05-23', t='UPSC CSE Prelims 2027', x=1)]
-plan = dict(v=1, built=dt.date.today().isoformat(), start='2027-01-02', end='2027-02-28', exam='2027-05-23', officialWeeks=[1],
+# ---- office days from 1 March: 7:00-9:00 (b1) and 8:00-11:30 pm (Sociology or second STEP block, then an MCQ hour)
+AM = 'Ancient, Medieval, Art & Culture'
+OFF = {}
+OFF.update(seq('2027-03-01', 'CSAT', [
+ 'Reading comprehension: method, assumption, inference, central idea',
+ 'Number system: divisibility, remainders, factors, HCF and LCM',
+ 'Percentage, ratio, profit and loss, averages, mixtures',
+ 'Time and work, time speed distance, trains, pipes',
+ 'Reasoning 1: series, coding, directions, blood relations, seating',
+ 'Reasoning 2: syllogism, statements, permutations, probability']))
+OFF.update(seq('2027-03-08', AM, [
+ 'Stone Age and Indus Valley Civilisation', 'Vedic age and Mahajanapadas', 'Buddhism, Jainism and other sects', 'Mauryas: administration, edicts, Dhamma',
+ 'Post-Mauryas and Sangam age', 'Guptas and Harshavardhana', 'Early medieval kingdoms and Cholas; Delhi Sultanate', 'Vijayanagara, Bahmani and regional kingdoms; Mughals and Marathas',
+ 'Bhakti and Sufi movements; philosophy and literature', 'Architecture: stupas, caves, temples, Indo-Islamic', 'Sculpture, painting, music, dance, theatre, puppetry', 'UNESCO sites, GI tags, festivals; full PYQ sweep']))
+OFF.update(seq('2027-03-22', 'Mapping', [
+ 'World 1: Europe, Mediterranean, Black Sea region', 'World 2: West Asia and Central Asia', 'World 3: Africa', 'World 4: East and South-East Asia, straits and seas',
+ 'India 1: rivers, passes, peaks, lakes, ports', 'India 2: national parks, Ramsar sites, minerals, tribes']))
+OFF.update(seq('2027-03-29', 'Reserve days', ['Finish what is pending from STEP 1', 'Weak topics from the mistake list', 'One full mock with analysis']))
+MQM = ['Quant set 1: numbers, percentage, ratio', 'Quant set 2: time, work, speed', 'Comprehension set 1', 'Reasoning set 1: series, coding, seating', 'Quant set 3: averages, mixtures, interest', 'Comprehension set 2',
+ 'Reasoning set 2: syllogism, statements', 'Permutations, combinations, probability', 'Data interpretation and sufficiency', 'Comprehension set 3', 'Mixed set, timed', 'One full CSAT paper, part by part']
+CS = seq('2027-03-08', 'CSAT', MQM)
+PARTS = {
+ 'Polity': ['Constitution, Preamble, Fundamental Rights, DPSP', 'President, PM, Parliament, State government', 'Judiciary, federalism, local government, bodies, elections'],
+ 'Economy': ['National income, unemployment, poverty, inflation', 'Money, banking, financial markets', 'Budget, taxes, external sector, industry, infrastructure'],
+ 'Geography': ['Physical geography: Earth, atmosphere, oceans', 'India: physiography, rivers, climate, soils', 'Resources, industries, population'],
+ 'Science & Tech': ['IT, computers, space', 'Defence, nuclear and energy', 'Biotechnology, health, basic science'],
+ 'Modern History': ['1757 to 1857: expansion, economy, revolts', '1858 to 1918: reform, Congress, Swadeshi', '1919 to 1947: Gandhian era to independence'],
+ 'Environment': ['Ecology and biodiversity', 'Protected areas, species, wetlands, pollution', 'Climate change, conventions, laws, institutions'],
+ AM: ['Ancient India', 'Medieval India', 'Art and culture'],
+ 'Mapping': ['World map', 'India map']}
+def rev(k):
+    r = [z for z in ranges if z['a'] >= '2027-04-01' and z['a'] <= k <= z['b']]
+    if not r: return None
+    z = r[0]; s = z['s'][0]; i = (D(k) - D(z['a'])).days; n = (D(z['b']) - D(z['a'])).days + 1; p = PARTS[s]
+    # Sunday 2 May is not a study slot of a range; the ranges themselves skip Sundays except 9 and 16 May
+    no = 1 if k < '2027-04-28' else 2 if k < '2027-05-15' else 3
+    if n == 1: t = 'whole subject from short notes'
+    elif n == 2 and len(p) == 3: t = [p[0] + '; ' + p[1].split(',')[0].split(':')[0], p[1] + '; ' + p[2]][i]
+    else: t = p[i]
+    return no, s, t
+d = D('2027-03-01')
+while d <= D('2027-05-22'):
+    k = d.isoformat(); w = (d - W0).days // 7 + 1; x = dict(d=k, w=w); wd = d.weekday()
+    if k <= '2027-03-31':
+        if wd == 6: x['kind'] = 'sun'
+        else:
+            s, t = OFF[k]; c = CS.get(k)
+            x.update(kind='off', b1=dict(s=s, t=t), pm=dict(s=s, t='PYQs and short notes: ' + t), mq=('CSAT: ' + c[1]) if c else 'PYQs and MCQs on the morning topic', src='provisional')
+    else:
+        r = rev(k)
+        if wd == 6: x['kind'] = 'sun'; x.update(dict(ts='Revision %d, %s: %s' % r) if r else dict(ts='Revision and free test, with analysis'))
+        else:
+            no, s, t = r
+            x.update(kind='rev', b1=dict(s=s, t='Revision %d: %s' % (no, t)), b2=dict(s=s, t='Revision %d: PYQs and weak points of the morning topic' % no), mq='Timed mini-test on the day\'s subject, 30 questions', src='provisional')
+    days.append(x); d += dt.timedelta(1)
+days.append(dict(d='2027-05-23', w=21, kind='exam', sk='final', ex='UPSC CSE Prelims 2027', et='see the admit card for timings'))
+plan = dict(v=1, built=dt.date.today().isoformat(), start='2027-01-02', end='2027-05-22', leave='2027-02-28', exam='2027-05-23', officialWeeks=[1],
  catchup=['2026-12-30', '2026-12-31', '2027-01-01'],
  backlog=[dict(s='Geography', n=10), dict(s='CSAT', n=17), dict(s='Indian Society', n=9), dict(s='Ethics', n=16)], soc=81,
  slots=dict(day=[['wk','07:00','07:30','Wake up, sunlight, easy recall'],['b1','07:30','09:30','Hardest subject'],['b2','10:30','13:00','Second deep block'],['mq','15:30','16:30','MCQs and PYQs'],['bl','16:30','19:30','Backlog lecture'],['so','21:00','23:30','Sociology lecture'],['rc','23:30','24:00','Recap and tomorrow\'s list']],
   sun=[['wk','07:00','07:30','Wake up, sunlight, recall'],['ts','07:30','10:30','Weekly test and analysis'],['l1','11:30','14:00','Life 1'],['l2','15:30','18:30','Life 2'],['so','21:00','23:30','Sociology lecture'],['rc','23:30','24:00','Recap and tomorrow\'s list']],
-  exam=[['wk','07:00','07:30','Wake up, light recall'],['ex','10:00','16:00','Exam'],['so','21:00','23:30','Sociology lecture'],['rc','23:30','24:00','Recap and tomorrow\'s list']]),
+  exam=[['wk','07:00','07:30','Wake up, light recall'],['ex','10:00','16:00','Exam'],['so','21:00','23:30','Sociology lecture'],['rc','23:30','24:00','Recap and tomorrow\'s list']],
+  off=[['wk','06:30','07:00','Wake up, sunlight, recall'],['b1','07:00','09:00','Study slot 1, before office'],['so','20:00','22:30','Study slot 2, Sociology'],['mq','22:30','23:30','Study slot 2, PYQs and MCQs'],['rc','23:30','24:00','Recap and tomorrow\'s list']],
+  rev=[['wk','06:30','07:00','Wake up, sunlight, recall'],['b1','07:00','09:00','Study slot 1, before office'],['b2','20:00','22:30','Study slot 2, revision'],['mq','22:30','23:30','Study slot 2, mini-test'],['rc','23:30','24:00','Recap and tomorrow\'s list']],
+  final=[['wk','06:30','07:00','Wake up, calm recall'],['ex','09:30','16:30','Exam']]),
  days=days, ranges=ranges, dates=dates)
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'step-plan.json')
 if __name__ == '__main__':
