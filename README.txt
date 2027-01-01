@@ -45,3 +45,10 @@ FOCUS SESSIONS (focus.js, every page)
 - Finished minutes go into the Progress bars (hub H.fo) via ssFocusApply(); a session finished on a chapter page is applied the next time the hub opens.
 - Reading pages: the Focus button in the top bar (or Aa > Focus mode) hides the toolbar; the state is remembered; Esc or Exit focus leaves it. The top dock can start a block for the chapter you are reading.
 - focus.js is added to every notebook page by tools/add_readaloud.py. Deep link: index.html?focus=1#today.
+
+STEP 2027 BOARD (step-core.js, step.js, step.css, step-plan.json)
+- Today tab shows the live block, unanswered blocks, lives, and the day's timetable. Plan tab: Week, Calendar, Backlogs, Journal, Passport, Progress, Sheets.
+- step-core.js is the engine (no DOM, runs in Node). step.js is the screen. Records: localStorage 'step:v1', sections b (blocks), j (journal), wk, mo, sb (subjects), bk (backlog totals), tp (topic edits); each entry has u = time in ms and the newest wins when devices merge.
+- Rules: blocks b1, b2, mq, bl, so and the Sunday test cost a life when missed; 2 lives a week; missed blocks go to Sunday Life 1 (150 min) and Life 2 (180 min); order Sociology, STEP subjects, test, backlog, MCQs; a third miss raises the warning.
+- Weekly update: put the official STEP topics in OFFICIAL in tools/step_build.py, add the week number to officialWeeks, run python3 tools/step_build.py, bump sw.js, push.
+- Google Sheets: the app posts to the owner's own Apps Script web app. The URL is pasted on each device and is never in this public repo. Do not put sheet IDs or the script here.
