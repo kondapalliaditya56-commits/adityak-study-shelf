@@ -2,6 +2,7 @@
    lazy images load and shift the layout. Stops as soon as you touch, scroll or press a key. */
 (function () {
   'use strict';
+  if (/ch\d+(\.html)?$/.test(location.pathname)) { var x = document.createElement('script'); x.src = 'chlinks.js'; document.head.appendChild(x); }
   var h = location.hash; if (h.length < 2) return;
   var id; try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
   var stop = false, ticks = 0, timer = null;
