@@ -53,5 +53,6 @@ STEP 2027 BOARD (step-core.js, step.js, step.css, step-plan.json)
 - From 1 March (office days): 6:30 wake, b1 7:00-9:00, evening 8:00-10:30 (so: Sociology till 81 are done, then the second STEP block; b2 in April and May) and mq 10:30-11:30. Sundays stay as in the leave. Times are in slots off/rev in tools/step_build.py.
 - Recall: step.js autoRecall() makes one recall topic (id st-<date>|<block>) for every block marked Done; topics sync between devices in state.rc (newest t wins).
 - Sheets: every sync with changes rewrites whole tables (body.full). Script source: tools/step-sync.gs, without the sheet IDs; design() in it redraws the tracker.
+- Filled pages: step-pages.js draws his entries on the original journal and passport PDFs (tpl/*.bin, AES-GCM; key in state cf.tk, never in this repo) and saves PDF or PNG.
 - Weekly update: put the official STEP topics in OFFICIAL in tools/step_build.py, add the week number to officialWeeks, run python3 tools/step_build.py, bump sw.js, push.
 - Google Sheets: the app posts to the owner's own Apps Script web app. The URL is pasted on each device and is never in this public repo. Do not put sheet IDs or the script here.
