@@ -1,1 +1,85 @@
-{"name": "Study Shelf", "short_name": "Study Shelf", "description": "Personal study notebooks with progress tracking", "start_url": "./index.html", "scope": "./", "display": "standalone", "orientation": "any", "background_color": "#FBFAF6", "theme_color": "#0E6B5C", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+{
+ "name": "Study Shelf",
+ "short_name": "Study Shelf",
+ "description": "Personal study notebooks with progress tracking",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#FBFAF6",
+ "theme_color": "#0E6B5C",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "./index.html",
+ "lang": "en-IN",
+ "categories": [
+  "education",
+  "productivity"
+ ],
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "shortcuts": [
+  {
+   "name": "Start focus block",
+   "short_name": "Focus",
+   "url": "./index.html?focus=1#today",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Recall due today",
+   "short_name": "Recall",
+   "url": "./index.html#recall",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Today's current affairs",
+   "short_name": "Current affairs",
+   "url": "./index.html#learn",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Notebooks",
+   "short_name": "Notebooks",
+   "url": "./index.html#books",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

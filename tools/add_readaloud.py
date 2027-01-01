@@ -2,7 +2,7 @@
 """Add the read-aloud script to every notebook page (idempotent). Run after generating new pages."""
 import glob, re
 SKIP = {'index.html', 'pdfview.html'}
-TAGS = ['<script src="readaloud.js" defer></script>', '<script src="anchorfix.js" defer></script>']
+TAGS = ['<script src="readaloud.js" defer></script>', '<script src="anchorfix.js" defer></script>', '<script src="focus.js" defer></script>']
 n = 0
 for f in sorted(glob.glob('*.html')):
     if f in SKIP: continue

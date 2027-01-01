@@ -364,7 +364,7 @@ details.hshelf summary{cursor:pointer;font:700 16px var(--sans);min-height:44px;
 @media print{.dnav,.dtop{display:none}}
 </style><main class="shelf dshelf">
 <header class="dtop"><div class="dt-l"><h1>Study Shelf</h1><p class="sub" id="d-date"></p></div>
-<div class="dt-r"><button class="dchip" type="button" id="d-exam" aria-expanded="false">Set exam date</button><span class="dchip s" id="d-streak" title="Days in a row with an hour or more of study">0-day streak</span></div><button class="dic" type="button" id="d-sbtn" aria-label="Search all notebooks"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></header>
+<div class="dt-r"><button class="dchip" type="button" id="d-exam" aria-expanded="false">Set exam date</button><button class="dchip" type="button" id="d-install" hidden>Install app</button><span class="dchip s" id="d-streak" title="Days in a row with an hour or more of study">0-day streak</span></div><button class="dic" type="button" id="d-sbtn" aria-label="Search all notebooks"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></header>
 <div class="dpanel" id="d-exampanel" hidden><label for="d-examin">Your exam date</label><input class="hi" id="d-examin" type="date"><button class="hb pri sm" type="button" id="d-examsave">Save</button><button class="hb sm" type="button" id="d-examclear">Clear</button></div>
 <div class="dshell">
 <nav class="dnav" id="dnav" aria-label="Sections"></nav>
@@ -374,6 +374,7 @@ details.hshelf summary{cursor:pointer;font:700 16px var(--sans);min-height:44px;
 <div class="hnudge" id="h-nudge" hidden></div>
 <article class="dnow full" id="d-now" aria-live="polite"></article>
 <div class="dtiles full" id="d-tiles"></div>
+<div class="hcard wide" id="h-focus"></div>
 <div class="hcard wide" id="pp-card" aria-live="polite">
 <div class="hh"><div><small>Prelims 2027 plan</small><h2 id="pp-h">Today's topics</h2></div>
 <div class="hrow"><button class="hb sm" type="button" data-pp="-1" aria-label="Previous day">&lsaquo; Prev</button><button class="hb sm" type="button" data-pp="0">Today</button><button class="hb sm" type="button" data-pp="1" aria-label="Next day">Next &rsaquo;</button></div></div>
@@ -458,12 +459,7 @@ details.hshelf summary{cursor:pointer;font:700 16px var(--sans);min-height:44px;
 <div class="hh"><div><small>Habits</small><h2>Today</h2></div><button class="hb sm" type="button" data-act="habedit" id="h-habedit">Edit habits</button></div>
 <div class="hhab" id="h-habl"></div>
 </div>
-<div class="hcard" id="h-focus">
-<div class="hh"><div><small>Focus</small><h2>Study block</h2></div></div>
-<div class="ftime" id="h-ft" aria-live="off">25:00</div>
-<div class="hrow" id="h-fbtns"><button class="hb" type="button" data-act="focus" data-m="25">25 min</button><button class="hb" type="button" data-act="focus" data-m="50">50 min</button><button class="hb" type="button" data-act="focus" data-m="90">90 min</button></div>
-<p class="hmut" id="h-fnote">Phone away, one subject. Minutes are logged when the block ends.</p>
-</div>
+<div class="hcard" id="h-fhist"></div>
 </div>
 <div class="fine"><p id="sync"></p><p><b>Reading tips.</b> Open a chapter and tap <b>Aa</b> for text size, width, sepia or dark theme, focus mode and keep-screen-on. Sections tick as read when you scroll past them, or tap <b>Mark read</b>. The bar at the bottom jumps between sections. Once installed, everything works offline.</p><p class="acts"><button id="bk" type="button">Backup progress</button><label class="btn" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);cursor:pointer;font:600 14px var(--sans)">Restore<input id="rs" type="file" accept=".json" hidden></label><button class="btn" id="reset" type="button">Reset progress</button></p><p id="upd" class="fine" hidden></p></div>
 </div>
@@ -1312,29 +1308,14 @@ function drawCard(){
   quizPanel('<div class="hhead">Flashcards: '+esc(cardSet.t.n)+' · '+(cardI+1)+' of '+cardSet.cs.length+'</div><button type="button" class="fcard'+(cardBack?' back':'')+'" data-act="flip">'+esc(cardBack?c.b:c.f)+'</button><div class="hrow"><button class="hb sm" type="button" data-act="cprev">Previous</button><button class="hb sm pri" type="button" data-act="cnext">Next</button><button class="hb sm" type="button" data-act="closeq">Close</button></div><p class="hmut">Tap the card to flip it.</p>');
 }
 
-/* ---------- focus timer ---------- */
-var FT=null,FI=null,wl=null;
-function ftShow(){
-  var el=$('h-ft');
-  if(!FT){el.textContent='25:00';return}
-  var left=Math.max(0,FT.end-Date.now()),s=Math.ceil(left/1000);
-  el.textContent=pad(Math.floor(s/60))+':'+pad(s%60);
-  if(left<=0)ftDone();
-}
-function ftDone(){
-  clearInterval(FI);var m=FT.min;FT=null;try{if(wl)wl.release()}catch(e){}wl=null;
-  H.fo[TODAY()]=(H.fo[TODAY()]||0)+m;save();
-  $('h-fnote').textContent='Block finished. '+m+' minutes logged. Take a short break before the next one.';
-  $('h-fbtns').innerHTML='<button class="hb" type="button" data-act="focus" data-m="25">25 min</button><button class="hb" type="button" data-act="focus" data-m="50">50 min</button><button class="hb" type="button" data-act="focus" data-m="90">90 min</button>';
-  $('h-ft').textContent='00:00';
-}
-async function ftStart(m){
-  FT={end:Date.now()+m*60000,min:m};
-  try{if(navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(e){wl=null}
-  $('h-fnote').textContent='Focus on one subject. Minutes are logged when the block ends.';
-  $('h-fbtns').innerHTML='<button class="hb warn" type="button" data-act="fstop">Stop without logging</button>';
-  clearInterval(FI);FI=setInterval(ftShow,1000);ftShow();
-}
+
+/* install prompt */
+(function(){var ev=null,b=document.getElementById('d-install');if(!b)return;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;b.hidden=false});
+b.addEventListener('click',function(){if(!ev)return;ev.prompt();ev.userChoice.finally(function(){ev=null;b.hidden=true})});
+window.addEventListener('appinstalled',function(){b.hidden=true})})();
+/* ---------- focus sessions (see focus.js) ---------- */
+window.ssFocusApply=function(){if(!window.ssFocus)return;var p=ssFocus.pending();if(!p.length)return;p.forEach(function(x){H.fo[x.d]=(H.fo[x.d]||0)+x.m});ssFocus.markApplied(p.map(function(x){return x.id}));save()};
 
 /* ---------- events ---------- */
 document.addEventListener('click',function(ev){
@@ -1391,8 +1372,6 @@ document.addEventListener('click',function(ev){
   else if(a==='nonew'){H.ci[TODAY()]=1;mark('chk');save()}
   else if(a==='focusinput'){showTab('recall');$('h-name').focus();$('h-ci').scrollIntoView({behavior:'smooth',block:'center'})}
   else if(a==='godue'){showTab('recall')}
-  else if(a==='focus'){ftStart(+b.dataset.m)}
-  else if(a==='fstop'){clearInterval(FI);FT=null;try{if(wl)wl.release()}catch(e){}wl=null;$('h-fnote').textContent='Stopped. Nothing was logged.';$('h-fbtns').innerHTML='<button class="hb" type="button" data-act="focus" data-m="25">25 min</button><button class="hb" type="button" data-act="focus" data-m="50">50 min</button><button class="hb" type="button" data-act="focus" data-m="90">90 min</button>';ftShow()}
   else if(a==='pri'){var t=H.topics[id];if(t){t.p=t.p==='H'?'M':(t.p==='M'?'L':'H');t.t=Date.now();save()}}
   else if(a==='del'){
     if(delArm!==id){delArm=id;b.textContent='Tap again to remove';b.classList.add('warn');setTimeout(function(){if(delArm===id){delArm=null;renderAll_shelf()}},3500)}
@@ -1575,6 +1554,7 @@ $('d-mnnext').onclick=function(){mi++;mnHide=false;mnShow()};
 fetch('mnemonics.json').then(function(r){return r.ok?r.json():null}).then(function(j){MN=j;var d=new Date(),k=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,9,1))/864e5);mi=k;mnShow()}).catch(function(){mnShow()});
 })();
 </script><script src="cadaily.js"></script><script src="schemes.js"></script><script src="learnnav.js"></script>
+<script src="focus.js"></script>
 <script>
 (function(){
 var el=function(id){return document.getElementById(id)};if(!el('pp-card'))return;

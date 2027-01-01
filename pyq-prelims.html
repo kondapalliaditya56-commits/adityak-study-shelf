@@ -250,4 +250,4 @@ const deep=()=>{const m=location.hash.match(/^#q-(.+)$/),q=m&&Q.find(x=>slug(x.i
 const boot=()=>{for(const k of['h','m','d','k','a','r'])S[k]=S[k]||{};S.T=S.T||[];if(!S.mg){for(const i in S.a)if(M.has(i)&&!S.h[i]){const q=M.get(i);rec(q,S.a[i]===q.a,S.a[i])}for(const i in S.k)if(M.has(i)&&!S.h[i])rec(M.get(i),true);S.d={};S.mg=1;save()}for(const o of[S.h,S.m])for(const i in o)if(!M.has(i))delete o[i];go();deep()};
 fetch('pyqdata/prelims.json').then(r=>r.json()).then(q=>{Q=q;M=new Map(q.map(x=>[x.id,x]));for(const x of q){const k=key(x);if(!ST.has(k))ST.set(k,{n:0,y:[]});if(x.y>2012){const t=ST.get(k);t.n++;t.y.includes(x.y)||t.y.push(x.y)}}ST.forEach(t=>t.y.sort());boot()}).catch(()=>{$('cnt').textContent='The questions could not load. Refresh the page to try again.'});
 }
-</script></body></html>
+</script><script src="readaloud.js" defer></script><script src="anchorfix.js" defer></script><script src="focus.js" defer></script></body></html>

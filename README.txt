@@ -38,3 +38,10 @@ GOVERNMENT SCHEMES (Learn tab)
 - schemes/schemes.json is built by tools/build_schemes.py from tools/schemes_src/b*.py (one dict per scheme: ministry, year, features, data, news matches from the magazines, memory hook, traps, mains angle, related schemes). Flashcards and MCQs are generated from those fields.
 - Tier A = high yield (Prelims and Mains), Tier B = lower. The daily queue is Tier A first, mixed across categories. Progress in localStorage 'sch:v1'.
 - To add schemes: append a dict to a new tools/schemes_src/bN.py, run the builder, bump the sw.js cache.
+
+FOCUS SESSIONS (focus.js, every page)
+- Today tab: pick subject, optional topic, 25/50/90 or custom minutes. The timer is a wall-clock end time stored in localStorage 'ss:focus:v1', so it survives reloads, app switches, screen lock and a closed tab. Pause, +5 min, Finish (logs elapsed minutes) or Discard.
+- A floating pill shows the time on every page while a session runs; tap it to reopen the full-screen timer. Completion plays a chime, vibrates and (if allowed) sends a notification; an optional 5-minute break follows.
+- Finished minutes go into the Progress bars (hub H.fo) via ssFocusApply(); a session finished on a chapter page is applied the next time the hub opens.
+- Reading pages: the Focus button in the top bar (or Aa > Focus mode) hides the toolbar; the state is remembered; Esc or Exit focus leaves it. The top dock can start a block for the chapter you are reading.
+- focus.js is added to every notebook page by tools/add_readaloud.py. Deep link: index.html?focus=1#today.

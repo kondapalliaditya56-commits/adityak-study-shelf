@@ -3,6 +3,21 @@
 (function () {
   'use strict';
   if (/ch\d+(\.html)?$/.test(location.pathname)) { var x = document.createElement('script'); x.src = 'chlinks.js'; document.head.appendChild(x); }
+  /* layout guard: wide tables scroll inside their own box, chips wrap, so no page scrolls sideways on a phone */
+  (function () {
+    var st = document.createElement('style'); st.textContent = '.ss-tw{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;margin:0 0 1em}.chip{max-width:100%;white-space:normal;overflow-wrap:anywhere}img,svg,video{max-width:100%}pre{max-width:100%;overflow-x:auto}'; document.head.appendChild(st);
+    function wrap() {
+      var W = document.documentElement.clientWidth;
+      Array.prototype.forEach.call(document.querySelectorAll('table'), function (t) {
+        var p = t.parentElement; if (!p || p.classList.contains('ss-tw') || t.closest('.ss-tw')) return;
+        var r = t.getBoundingClientRect(); if (r.right <= W + 1 && t.scrollWidth <= (p.clientWidth || W) + 1) return;
+        for (var a = p; a && a !== document.body; a = a.parentElement) { if (/(auto|scroll)/.test(getComputedStyle(a).overflowX)) return; }
+        var d = document.createElement('div'); d.className = 'ss-tw'; p.insertBefore(d, t); d.appendChild(t);
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wrap); else wrap();
+    addEventListener('load', wrap); addEventListener('resize', function () { setTimeout(wrap, 150); });
+  })();
   var h = location.hash; if (h.length < 2) return;
   var id; try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
   var stop = false, ticks = 0, timer = null;
