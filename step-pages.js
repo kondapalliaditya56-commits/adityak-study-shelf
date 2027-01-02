@@ -19,8 +19,8 @@
   function two(t, x, w, y1, y2, s) { return T(t, x, y2 - 3, w, { s: s || 9.5, m: 6, n: 2, lh: (y2 - y1) / (s || 9.5), top: y1 - 3 }); }
   function pnList(t) { return String(t || '').split('\n').filter(function (l) { return l.trim(); }).map(function (l) { var m = /^\[(x| |~)\] ?(.*)$/.exec(l); return { d: m ? m[1] : ' ', t: m ? m[2] : l }; }); }
 
-  function journal(k) {
-    var j = st().j[k] || {}, e = en(), P = e.P, L = [], tg = e.by[k] && k >= P.start ? e.targets(k) : [], h0 = Math.round(e.dayMin(k) / 6) / 10, im = j.im, S = st();
+  function journal(k, ov) {
+    ov = ov || {}; var S = st(), j = ov.j || S.j[k] || {}, e = en(), P = e.P, L = [], tg = ov.tg || (e.by[k] && k >= P.start ? e.targets(k) : []), h0 = ov.h0 != null ? ov.h0 : Math.round(e.dayMin(k) / 6) / 10, im = j.im;
     if (!im) Object.keys(S.j).sort().forEach(function (d) { if (d <= k && S.j[d].im) im = S.j[d].im; });
     L.push(T(C.dot(k).replace(/\./g, '/'), 86, 135.5, 76, { s: 12 })); L.push(ring([386.2, 197, 228.5, 260.5, 292, 322.8, 354.8][C.dow(k)], 131.6, 14.5, '#E8910C', 2.4));
     L.push(mid(Math.max(0, C.diff(P.exam, k)), 534.8, 135.8, 12.5)); L.push(T(j.af, 194, 176, 364, { s: 11 }));
@@ -101,9 +101,9 @@
   }
   function js(n) { return cache['d' + n] || (cache['d' + n] = bytes(n).then(function (b) { return pdfjsLib.getDocument({ data: b.slice() }).promise; }).catch(function (e) { cache['d' + n] = null; throw e; })); }
   /* a page: {n: 'journal' or 'passport', p: page number, k: day} */
-  function steps(g) { return g.n === 'journal' ? journal(g.k) : passport(g.p); }
+  function steps(g) { return g.n === 'journal' ? journal(g.k, g.ov) : passport(g.p); }
   function image(g, k) { return js(g.n).then(function (d) { return d.getPage(g.n === 'journal' ? 1 : g.p); }).then(function (p) { var v = p.getViewport({ scale: k }), c = doc.createElement('canvas'); c.width = Math.round(v.width); c.height = Math.round(v.height); var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); return p.render({ canvasContext: x, viewport: v }).promise.then(function () { draw(x, steps(g), k); return c; }); }); }
-  function blob(c, t) { return new Promise(function (ok) { c.toBlob(ok, t || 'image/png'); }); }
+  function blob(c, t) { return new Promise(function (ok) { c.toBlob(ok, t || 'image/png', .92); }); }
   function pdf(list) {
     var L = PDFLib, n = list[0].n, whole = list.length > 8;
     return bytes(n).then(function (b) { return L.PDFDocument.load(b); }).then(function (src) {
@@ -139,9 +139,13 @@
     else if (a === 'prev' || a === 'next') { var d = a === 'next' ? 1 : -1; if (g.n === 'journal') { var k = C.add(g.k, d); if (k >= '2026-12-29' && k <= '2027-05-23') show({ n: 'journal', k: k }); } else if (g.p + d >= 1 && g.p + d <= 64) show({ n: 'passport', p: g.p + d }); }
     else if (a === 'share') navigator.share({ files: [cur.file] }).catch(function () {});
     else { b.disabled = true; say(a === 'all' ? 'Filling all 64 pages. This can take half a minute.' : 'Saving…'); var all = [], i; if (a === 'all') for (i = 1; i <= 64; i++) all.push({ n: 'passport', p: i });
-      libs().then(function () { return a === 'png' ? image(g, g.n === 'journal' ? 3 : 4.5).then(function (c) { return blob(c); }) : pdf(a === 'all' ? all : [g]); }).then(function (x) { if (el) give(x, (a === 'all' ? 'STEP passport full' : label(g)) + (a === 'png' ? '.png' : '.pdf')); }).catch(fail).then(function () { b.disabled = false; }); }
+      libs().then(function () { return a === 'png' ? image(g, g.n === 'journal' ? 3 : 4.5).then(function (c) { return blob(c, 'image/jpeg'); }) : pdf(a === 'all' ? all : [g]); }).then(function (x) { if (el) give(x, (a === 'all' ? 'STEP passport full' : label(g)) + (a === 'png' ? '.jpg' : '.pdf')); }).catch(fail).then(function () { b.disabled = false; }); }
   });
   doc.addEventListener('change', function (e) { if (el && el.contains(e.target) && e.target.tagName === 'SELECT' && e.target.value) show({ n: 'passport', p: +e.target.value }); });
   doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-  window.ssPages = { journal: function (k) { open({ n: 'journal', k: k }); }, passport: function (p) { open({ n: 'passport', p: p }); }, weekPage: function (w) { return WK[w - 1]; }, monthPage: function (m) { return MON[m][0]; }, pnList: pnList, _pdf: function (l) { return libs().then(function () { return pdf(l); }); } };
+  window.ssPages = { journal: function (k) { open({ n: 'journal', k: k }); }, passport: function (p) { open({ n: 'passport', p: p }); }, weekPage: function (w) { return WK[w - 1]; }, monthPage: function (m) { return MON[m][0]; }, pnList: pnList,
+    /* used by tools/journal-jpg.js: what the day's page needs, and the page itself as a JPG data address */
+    _day: function (k) { var S = st(), e = en(), j = Object.assign({}, S.j[k] || {}); if (!j.im) Object.keys(S.j).sort().forEach(function (d) { if (d <= k && S.j[d].im) j.im = S.j[d].im; }); return { k: k, j: j, tg: e.by[k] && k >= e.P.start ? e.targets(k) : [], h0: Math.round(e.dayMin(k) / 6) / 10 }; },
+    _jpg: function (o, scale) { return libs().then(function () { return image({ n: 'journal', k: o.k, ov: o }, scale || 2.4); }).then(function (c) { return c.toDataURL('image/jpeg', .9); }); },
+    _pdf: function (l) { return libs().then(function () { return pdf(l); }); } };
 })();
