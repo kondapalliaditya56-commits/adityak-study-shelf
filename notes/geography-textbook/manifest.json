@@ -1,7 +1,15 @@
 {
  "subject": "geography-textbook",
- "title": "Geography textbook (Personal Study Edition)",
+ "title": "Geography textbook",
  "versions": [
+  {
+   "v": 3,
+   "file": "v3.pdf",
+   "date": "2027-01-02",
+   "pages": 442,
+   "sha": "8ab13aca4112c827",
+   "note": "Class notes joined into Climate, Oceanography and Indian chapters; climate types as single cards"
+  },
   {
    "v": 2,
    "file": "v2.pdf",

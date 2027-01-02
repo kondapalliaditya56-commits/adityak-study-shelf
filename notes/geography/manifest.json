@@ -1,7 +1,15 @@
 {
  "subject": "geography",
- "title": "Geography handwritten revision notes",
+ "title": "Geography handwritten notes",
  "versions": [
+  {
+   "v": 13,
+   "file": "v13.pdf",
+   "date": "2027-01-02",
+   "pages": 170,
+   "sha": "fba77fbf9044edbe",
+   "note": "Class notes (36 pages: climate types, oceanography, Indian geography, drainage, climate) joined into each topic; handout facts and class notes together per climate type"
+  },
   {
    "v": 12,
    "file": "v12.pdf",
